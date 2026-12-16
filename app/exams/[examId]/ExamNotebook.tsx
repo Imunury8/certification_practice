@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { importRecord, recordAnswer, save, type Progress, type Result } from "@/lib/learning";
-import { notebookPapers, paperChoice, paperLabel, paperMistake, paperQuestionKey, type NotebookPaper } from "@/lib/examNotebook";
+import { importRecord, recordAnswer, recordQuestionCount, save, type Progress, type Result } from "@/lib/learning";
+import { notebookPapers, notebookSubjects, paperChoice, paperLabel, paperMistake, paperQuestionKey, type NotebookPaper } from "@/lib/examNotebook";
 import type { Route } from "./StudyRoom";
 
-const subjects = ["물질의 물리·화학적 성질", "화재예방과 소화방법", "위험물의 성질과 취급"];
 export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: string; href: Route }) {
+  const subjects = notebookSubjects(data.exam);
+  const questionCount = recordQuestionCount(data.exam);
   const [index, setIndex] = useState(0);
   const [subject, setSubject] = useState(0);
   const [error, setError] = useState("");
@@ -19,7 +20,7 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
   const list = wrong ? mistakes : questions;
   function add(raw: string) {
     try {
-      const incoming = importRecord(raw);
+      const incoming = importRecord(raw, questionCount);
       const existing = (data.modu ?? []).findIndex(r => r.date === incoming.date && r.title === incoming.title);
       if (existing >= 0) {
         setIndex(existing);
@@ -31,7 +32,7 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
       setSubject(0);
       setError("");
     } catch {
-      setError("날짜, 회차명과 60문항이 들어 있는 JSON 기록을 확인하세요.");
+      setError("날짜, 회차명과 " + questionCount + "문항이 들어 있는 JSON 기록을 확인하세요.");
     }
   }
   return (
@@ -60,13 +61,15 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
             e.preventDefault();
             add(String(new FormData(e.currentTarget).get("record")));
           }}>
-            <textarea name="record" required aria-label="응시 기록 JSON" placeholder="백업한 60문항 응시 기록을 붙여 넣으세요." />
+            <textarea name="record" required aria-label="응시 기록 JSON" placeholder={"백업한 " + questionCount + "문항 응시 기록을 붙여 넣으세요."} />
             <button>기록 저장</button>
           </form>
         </details>
         {error && <p role="status">{error}</p>}
         {record && <>
           <section className="sr-panel sr-stack">
+            {data.exam === "industrial-safety" && <p>모두CBT의 복원·재구성 문제입니다. 원본 정답·해설을 기준으로 저장했습니다.</p>}
+            {record.dateKind === "captured" && <p>학습 중 선택한 답안을 가져온 기록입니다. 표시된 날짜는 가져온 날짜입니다.</p>}
             <div className="sr-between">
               <select aria-label="시험 회차" value={records.indexOf(record)} onChange={e => {
                 setIndex(Number(e.target.value));

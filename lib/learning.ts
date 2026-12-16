@@ -36,6 +36,7 @@ export interface SavedQuestion {
 }
 export interface ExamRecord {
   date: string;
+  dateKind?: "captured";
   title: string;
   questions: SavedQuestion[];
 }
@@ -57,13 +58,18 @@ export function empty(exam: ExamId): Progress {
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-function isRecordSet(value: unknown): value is ExamRecord {
+export function recordQuestionCount(exam: ExamId): number {
+  return exam === "industrial-safety" ? 120 : 60;
+}
+function isRecordSet(value: unknown, expectedQuestions?: number): value is ExamRecord {
   const images = (paths: unknown) => Array.isArray(paths) && paths.every(path =>
     typeof path === "string" && /^\/moducbt\/[\w-]+\/[\w-]+\.(gif|png|webp|jpg|svg)$/i.test(path));
   const text = (v: unknown) => typeof v === "string" && !!v.trim();
   const option = (v: unknown) => count(v) && v >= 1 && v <= 4;
   return object(value) && typeof value.date === "string" && isValidDateKey(value.date) &&
-    text(value.title) && Array.isArray(value.questions) && value.questions.length === 60 &&
+    (value.dateKind === undefined || value.dateKind === "captured") &&
+    text(value.title) && Array.isArray(value.questions) &&
+    (expectedQuestions === undefined ? [60, 120].includes(value.questions.length) : value.questions.length === expectedQuestions) &&
     value.questions.every((q, i) => object(q) && q.number === i + 1 &&
       (q.promptImages === undefined || images(q.promptImages)) &&
       (q.choiceImages === undefined || (Array.isArray(q.choiceImages) &&
@@ -72,9 +78,9 @@ function isRecordSet(value: unknown): value is ExamRecord {
       Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every(text) &&
       (q.selected === 0 || option(q.selected)) && option(q.answer));
 }
-export function importRecord(raw: string): ExamRecord {
+export function importRecord(raw: string, expectedQuestions?: number): ExamRecord {
   const record: unknown = JSON.parse(raw);
-  if (!isRecordSet(record)) throw Error("Invalid exam record");
+  if (!isRecordSet(record, expectedQuestions)) throw Error("Invalid exam record");
   return record;
 }
 function count(value: unknown): value is number {
@@ -93,7 +99,7 @@ export function parseProgress(raw: string, exam: ExamId): Progress {
     !object(data) ||
     data.version !== 1 ||
     data.exam !== exam ||
-    ("modu" in data && (!Array.isArray(data.modu) || !data.modu.every(isRecordSet))) ||
+    ("modu" in data && (!Array.isArray(data.modu) || !data.modu.every(record => isRecordSet(record, recordQuestionCount(exam))))) ||
     !(data.date === "" || isValidDateKey(data.date)) ||
     !object(data.notes) ||
     !object(data.results) ||

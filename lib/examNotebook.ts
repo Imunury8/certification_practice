@@ -5,16 +5,32 @@ import hazmat2024Round1 from "../data/moducbt/hazmat-2024-1.json";
 import hazmat2023Round4 from "../data/moducbt/hazmat-2023-4.json";
 import hazmat2023Round2 from "../data/moducbt/hazmat-2023-2.json";
 import hazmat2023Round1 from "../data/moducbt/hazmat-2023-1.json";
+import safety2026Round2 from "../data/moducbt/safety-2026-2.json";
+import safety2026Round1 from "../data/moducbt/safety-2026-1.json";
 import type { Progress, Result, SavedQuestion } from "./learning";
+import type { ExamId } from "./types";
 
 export const HAZMAT_PAPER_BANKS = [
   hazmat2026, hazmat2024Round3, hazmat2024Round2, hazmat2024Round1,
   hazmat2023Round4, hazmat2023Round2, hazmat2023Round1,
 ];
+export const SAFETY_PAPER_BANKS = [safety2026Round2, safety2026Round1];
+
+export function supportsExamPapers(exam: ExamId): boolean {
+  return exam === "hazmat-industrial" || exam === "industrial-safety";
+}
+
+export function notebookSubjects(exam: ExamId): string[] {
+  return exam === "industrial-safety"
+    ? ["산업재해 예방 및 안전보건교육", "인간공학 및 위험성 평가·관리", "기계·기구 및 설비 안전 관리",
+      "전기설비 안전 관리", "화학설비 안전 관리", "건설공사 안전 관리"]
+    : ["물질의 물리·화학적 성질", "화재예방과 소화방법", "위험물의 성질과 취급"];
+}
 
 export interface NotebookPaper {
   id: string;
   date?: string;
+  dateKind?: "captured";
   title: string;
   questions: (Omit<SavedQuestion, "selected"> & { selected?: number })[];
 }
@@ -26,8 +42,9 @@ export function paperTitle(title: string): string {
   return `${year < 100 ? (year >= 70 ? 1900 : 2000) + year : year}년 ${Number(match[2])}회차`;
 }
 
-export function paperLabel(paper: Pick<NotebookPaper, "date" | "title">): string {
-  return [paper.date, paperTitle(paper.title)].filter(Boolean).join(" · ");
+export function paperLabel(paper: Pick<NotebookPaper, "date" | "dateKind" | "title">): string {
+  const date = paper.date && (paper.dateKind === "captured" ? "가져온 날짜 " + paper.date : paper.date);
+  return [date, paperTitle(paper.title)].filter(Boolean).join(" · ");
 }
 
 export function notebookPapers(data: Progress): NotebookPaper[] {
@@ -35,11 +52,12 @@ export function notebookPapers(data: Progress): NotebookPaper[] {
     ...record,
     id: JSON.stringify(["record", data.exam, record.date, record.title]),
   }));
-  if (data.exam !== "hazmat-industrial") return saved;
+  if (!supportsExamPapers(data.exam)) return saved;
   // Older imported attempts remain readable; a fresh browser can use the local bank immediately.
   const imported = new Set(saved.map(record => paperTitle(record.title)));
-  const papers: NotebookPaper[] = HAZMAT_PAPER_BANKS.map(bank => ({
-    id: `hazmat-industrial:${bank.year}:${bank.round}`,
+  const banks = data.exam === "industrial-safety" ? SAFETY_PAPER_BANKS : HAZMAT_PAPER_BANKS;
+  const papers: NotebookPaper[] = banks.map(bank => ({
+    id: `${data.exam}:${bank.year}:${bank.round}`,
     title: paperTitle(bank.title),
     questions: bank.questions,
   }));
