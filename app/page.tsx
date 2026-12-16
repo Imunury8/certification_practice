@@ -37,12 +37,11 @@ export default function Home() {
       <div className="shell">
         <section className="catalog-intro">
           <div>
-            <h1>오늘 공부할 시험을 선택하세요</h1>
-            <p>과목별 진도를 확인하고 복습할 개념과 오답을 이어서 공부하세요.</p>
+            <h1>시험 선택</h1>
           </div>
           <Link href="/planner">
             <CalendarDays size={19} />
-            학습 계획 세우기
+            학습 계획
             <ArrowRight size={16} />
           </Link>
         </section>
@@ -60,7 +59,6 @@ export default function Home() {
                       <h3>{exam.name}</h3>
                       <ArrowRight size={18} />
                     </header>
-                    <p>{exam.description}</p>
                     {enabled(exam.id) && <ExamProgress exam={exam.id} total={total} />}
                   </Link>
                 );

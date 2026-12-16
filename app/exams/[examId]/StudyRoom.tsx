@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Bookmark, CalendarDays, Check, Search, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, CalendarDays, Check, Search, Star } from "lucide-react";
 import { StudyFrame, menu } from "@/app/components/StudyFrame";
 import { course, stats, type Exercise } from "@/lib/course";
 import { CONCEPTS_BY_EXAM } from "@/lib/concepts";
@@ -140,7 +140,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
           <header className="sr-head">
             <h1>{term ? "검색 결과" : title}</h1>
             <label>
-              {view !== "keywords" && <Search size={18} />}
+              <Search size={18} />
               <input
                 type="search"
                 placeholder="개념 · 공식 · 문제 검색"
@@ -245,11 +245,9 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                       <section className="sr-panel">
                         <h2>복습 추천</h2>
                         {weak ? (
-                          <p>
-                            정답률이 가장 낮은 과목은 {weak.name}({weak.accuracy}%)입니다.
-                          </p>
+                          <p>{weak.name} · 정답률 {weak.accuracy}%</p>
                         ) : (
-                          <p>문제를 풀면 오답이 있는 과목을 정답률 순으로 추천합니다.</p>
+                          <p>{summary.attempts ? "오답 없음" : "풀이 기록 없음"}</p>
                         )}
                         <Link className="sr-text" href={pending.length ? href("wrong") : base + "/questions"}>
                           {pending.length ? "오답 " + pending.length + "개 복습" : "문제 풀기"}{" "}
@@ -261,15 +259,14 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                         {studied.length ? (
                           studied.slice(0, 3).map(row)
                         ) : (
-                          <p>개념의 학습 상태를 표시하면 여기에 기록됩니다.</p>
+                          <p>학습 기록 없음</p>
                         )}
                       </section>
                     </div>
                   </div>
                   {exam.id === "fire-manager" && (
                     <p>
-                      2027년 이후 1차 기초 예시 30개 · 자체 제작 연습문제 90개. 전체 출제 범위는 해당 연도 시행
-                      공고를 확인하세요.
+                      2027년 기준 · 1차 기초 개념 30개 · 자체 제작 90문항
                     </p>
                   )}
                 </>
@@ -332,14 +329,13 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                   {lessons.some((l) => note(l).star) ? (
                     lessons.filter((l) => note(l).star).map(row)
                   ) : (
-                    <p>개념 상세 화면에서 별을 눌러 저장하세요.</p>
+                    <p>즐겨찾기 없음</p>
                   )}
                 </section>
               )}
-              {(view === "cards" || view === "keywords") && (
+              {view === "cards" && (
                 <Cards
                   key={view}
-                  keywords={view === "keywords"}
                   subjects={subjects}
                   data={data}
                   patch={patch}
@@ -389,9 +385,9 @@ function Lesson({
   const section = CONCEPTS_BY_EXAM[lesson.examId].find((s) => s.topicId === lesson.topicId);
   const navigation = (
     <nav className="sr-between" aria-label="개념 이동">
-      {index > 0 ? <Link href={href("learn", lessons[index - 1].id)}>← 이전 개념</Link> : <span />}
+      {index > 0 ? <Link href={href("learn", lessons[index - 1].id)} aria-label="이전 개념" title="이전 개념"><ArrowLeft size={19} /></Link> : <span />}
       {index + 1 < lessons.length ? (
-        <Link href={href("learn", lessons[index + 1].id)}>다음 개념 →</Link>
+        <Link href={href("learn", lessons[index + 1].id)} aria-label="다음 개념" title="다음 개념"><ArrowRight size={19} /></Link>
       ) : (
         <Link href={href("home")}>대시보드 →</Link>
       )}
@@ -402,9 +398,8 @@ function Lesson({
       {navigation}
       <div className="sr-between">
         <Link href={href("learn", lesson.topicId)}>← {lesson.topicName}</Link>
-        <button aria-pressed={!!note.star} onClick={() => update({ star: !note.star })}>
+        <button aria-label="즐겨찾기" title="즐겨찾기" aria-pressed={!!note.star} onClick={() => update({ star: !note.star })}>
           <Bookmark size={17} fill={note.star ? "currentColor" : "none"} />
-          즐겨찾기
         </button>
       </div>
       <div className="sr-actions sr-statuses">
@@ -427,7 +422,7 @@ function Lesson({
         <h2>개인 메모</h2>
         <textarea
           aria-label="개인 메모"
-          placeholder="헷갈리는 내용을 적어 두세요. 자동으로 저장됩니다."
+          placeholder="메모 (자동 저장)"
           value={note.memo ?? ""}
           onChange={(e) => update({ memo: e.target.value })}
         />

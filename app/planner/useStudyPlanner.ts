@@ -8,7 +8,7 @@ const LOCAL_KEY = "exam-study-planner:v1";
 const CONNECTION_KEY = "exam-study-planner:connection:v1";
 const CACHE_PREFIX = "exam-study-planner:cloud:v1:";
 const LOAD_ERROR = "저장된 공부 계획을 불러오지 못했습니다. 기존 데이터는 덮어쓰지 않았습니다. 다시 불러오기를 눌러 주세요.";
-const UNAVAILABLE_ERROR = "아직 서버의 동기화 저장소가 설정되지 않았습니다. 현재 브라우저에서는 계속 공부 계획을 사용할 수 있어요.";
+const UNAVAILABLE_ERROR = "동기화 서버 미설정 · 브라우저에만 저장";
 const CONFLICT_ERROR = "다른 기기에서 계획이 변경되어 최신 기록을 불러왔습니다. 입력 내용을 확인하고 다시 저장해 주세요.";
 const CONNECTION_ERROR = "클라우드에는 저장했지만 이 브라우저에 동기화 코드를 보관하지 못했습니다. 페이지를 닫기 전에 코드를 복사해 주세요.";
 

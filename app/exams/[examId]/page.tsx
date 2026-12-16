@@ -23,6 +23,7 @@ export default async function ExamPage({ params, searchParams }: ExamPageProps) 
 
   if (enabled(exam.id)) {
     const { view, id } = await searchParams;
+    if (view === "keywords") redirect("/exams/" + exam.id + "?view=learn");
     if (view === "stats") redirect("/exams/" + exam.id);
     return <StudyRoom key={exam.id} exam={exam} view={view ?? "home"} id={id} />;
   }

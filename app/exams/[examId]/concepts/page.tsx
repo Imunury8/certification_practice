@@ -119,11 +119,7 @@ export default function ConceptsPage() {
         <section className="intro compact">
           <div>
             <h1>{isHazmat ? "위험물산업기사 필기 이론" : "개념 설명"}</h1>
-            <p>
-              {examId === "fire-manager" ? trend.caution : isHazmat
-                ? "필기 입문에서 시험 구조를 확인하고, 화학 계산과 소화 원리, 제1류~제6류 위험물의 성질과 취급을 공부하세요."
-                : "자격증 시험의 빈출 핵심 개념을 정리했습니다. 문제 풀이 전에 핵심 단서를 먼저 확인하세요."}
-            </p>
+            {examId === "fire-manager" && <p>2027년 1차 4과목 · 2차 2과목 (시행규칙 별표 6)</p>}
           </div>
         </section>
 

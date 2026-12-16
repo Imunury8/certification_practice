@@ -1,6 +1,6 @@
 .panel {
   margin-bottom: 24px;
-  padding: 20px 22px;
+  padding: 12px 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
@@ -9,7 +9,7 @@
 .heading { display: flex; align-items: center; gap: 13px; }
 .icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 11px; background: var(--panel-soft); color: var(--primary); }
 .headingText { flex: 1; min-width: 0; }
-.heading h2 { margin: 0 0 5px; font-size: 15px; letter-spacing: -.02em; }
+.heading h2 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
 .heading p, .localOptions p, .codeSection p, .confirm p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
 .saving { font-size: 12px; color: var(--primary); white-space: nowrap; }
 .offline { border-color: var(--warning); }
@@ -47,11 +47,9 @@
 
 @media (max-width: 560px) {
   .panel { padding: 17px; margin-bottom: 18px; }
-  .heading { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
-  .headingText { flex-basis: calc(100% - 50px); }
+  .heading { flex-wrap: wrap; gap: 10px; }
   .heading h2 { font-size: 14px; }
   .heading p, .localOptions p, .codeSection p { font-size: 11px; }
-  .heading > button { margin-left: 50px; }
   .connectRow { flex-wrap: wrap; }
   .connectRow input { flex-basis: 100%; }
   .createOption .primaryButton, .connectRow button { width: 100%; }

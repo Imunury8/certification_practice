@@ -153,7 +153,6 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
           <div>
             <h1>문제 풀이</h1>
             {examId === "fire-manager" && <p>2027년 1차 기초 연습문제 · 자체 제작</p>}
-            <p>출제 주제를 누르면 문제가 바로 생성됩니다. 정답을 제출하면 채점 결과와 해설을 확인할 수 있습니다.</p>
           </div>
           {onOpenCbt && <button className="secondary-button" type="button" onClick={onOpenCbt}>필기 CBT로 돌아가기</button>}
         </section>
@@ -244,9 +243,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
               </div>
 
               <div className="architecture">
-                한 세트 안에서는 같은 문제가 나오지 않습니다. 출제 기록은 이 브라우저에 저장하며,
-                전체 문제에서 아직 보지 않은 문제를 먼저 출제합니다. 모두 풀면 오래된 문제부터 복습하며,
-                표시 순서는 문제를 생성할 때마다 무작위로 섞습니다.
+                미출제 문제 우선 · 세트 내 중복 제외
               </div>
             </div>
           </aside>
@@ -264,7 +261,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
 
             {questions.length > 0 && questions.length < requestedCount && (
               <div className="panel" role="status">
-                요청한 {requestedCount}문항보다 출제 가능한 문제가 적어, 중복 없이 {questions.length}문항을 생성했습니다.
+                요청 {requestedCount}문항 · 출제 가능 {questions.length}문항
               </div>
             )}
 
@@ -272,7 +269,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
               <div className="panel empty-state">
                 <div>
                   <FileQuestion size={40} />
-                  <p>출제 주제를 선택하면 문제가 바로 생성됩니다.</p>
+                  <p>출제 주제 선택</p>
                 </div>
               </div>
             ) : (
@@ -349,7 +346,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
                     {isSubmitted && (
                       <div className={`answer-box ${isCorrect ? "correct" : "incorrect"}`}>
                         <strong>
-                          {isCorrect ? "정답입니다! 🎉" : `오답입니다.`}
+                          {isCorrect ? "정답" : "오답"}
                         </strong>
                         <p style={{ marginTop: "4px", fontSize: "14px" }}>
                           내 입력: <code className="code-user">{selected}</code> 
@@ -380,7 +377,7 @@ function PastPapers(){
   const url=(article:number,answer=false)=>"https://www.q-net.or.kr/cst003.do?artlSeq="+article+"&boardId=Q004&gId=34&gSite=L&id=cst00302&menuType="+(answer?"cst00310":"cst00309");
   return <details className="sr-papers">
     <summary>큐넷 공식 기출 · 2023~2026년 1차 문제지와 최종정답</summary>
-    <p>한국산업인력공단 제공 · 2027년 과목 개편 전 시험입니다. 법령과 기준은 응시 연도에 맞춰 확인하세요.</p>
+    <p>한국산업인력공단 · 2027년 개편 전 기출 · 응시 연도 법령 확인 필요</p>
     {papers.map(([year,paper,answer])=><div key={year}>
       <strong>{year}년 제{year-2000}회</strong>
       <a href={url(paper)} target="_blank" rel="noreferrer">문제지 ↗</a>

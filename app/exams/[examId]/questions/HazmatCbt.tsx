@@ -70,7 +70,7 @@ export function HazmatCbt({ onOpenTopics }: { onOpenTopics: () => void }) {
       <section className={`intro ${styles.intro}`}>
         <div>
           <h1>위험물산업기사 필기 CBT</h1>
-          <p>과목별 {HAZMAT_CBT_SET_SIZE}문항을 풉니다. 보기를 고르면 정답과 해설이 바로 표시됩니다.</p>
+          <p>과목별 {HAZMAT_CBT_SET_SIZE}문항 · 선택 즉시 채점</p>
         </div>
         <button className="secondary-button" type="button" onClick={onOpenTopics}>주제별 단답형 연습</button>
       </section>
@@ -137,11 +137,11 @@ export function HazmatCbt({ onOpenTopics }: { onOpenTopics: () => void }) {
           </div>
 
           <div className={styles.navigation}>
-            <button className="secondary-button" type="button" disabled={attempt.currentIndex === 0} onClick={() => goToQuestion(attempt.currentIndex - 1)}>
-              <ArrowLeft size={17} aria-hidden="true" /> 이전 문제
+            <button className="secondary-button" type="button" aria-label="이전 문제" title="이전 문제" disabled={attempt.currentIndex === 0} onClick={() => goToQuestion(attempt.currentIndex - 1)}>
+              <ArrowLeft size={17} aria-hidden="true" />
             </button>
-            <button className="primary-button" type="button" disabled={attempt.currentIndex === total - 1} onClick={() => goToQuestion(attempt.currentIndex + 1)}>
-              다음 문제 <ArrowRight size={17} aria-hidden="true" />
+            <button className="primary-button" type="button" aria-label="다음 문제" title="다음 문제" disabled={attempt.currentIndex === total - 1} onClick={() => goToQuestion(attempt.currentIndex + 1)}>
+              <ArrowRight size={17} aria-hidden="true" />
             </button>
           </div>
         </article>
@@ -178,7 +178,7 @@ export function HazmatCbt({ onOpenTopics }: { onOpenTopics: () => void }) {
           <button className={`secondary-button ${styles.newSet}`} type="button" onClick={startNewSet} aria-describedby="cbt-new-set-note">
             <RotateCw size={17} aria-hidden="true" /> 이 과목 새 세트
           </button>
-          <p id="cbt-new-set-note" className={styles.newSetNote}>이 과목의 풀이 기록을 초기화하고, 이전 세트에 없던 문제부터 담습니다.</p>
+          <p id="cbt-new-set-note" className={styles.newSetNote}>현재 과목 풀이 초기화 · 이전 세트 외 문항 우선</p>
         </aside>
       </div>
     </>

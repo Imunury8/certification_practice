@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { importRecord, recordAnswer, recordQuestionCount, save, type Progress, type Result } from "@/lib/learning";
@@ -45,7 +46,7 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
       {(all || wrong) && <>
         <details className="sr-panel" key={records.length} open={!record}>
           <summary>응시 기록 가져오기</summary>
-          <p>이 브라우저에만 저장합니다. 설정에서 학습 기록 전체를 백업할 수 있습니다.</p>
+          <p>브라우저에 저장 · 설정에서 백업 가능</p>
           <input type="file" accept=".json" aria-label="회차 백업 불러오기"
             onChange={async e => {
               const file = e.target.files?.[0];
@@ -68,8 +69,8 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
         {error && <p role="status">{error}</p>}
         {record && <>
           <section className="sr-panel sr-stack">
-            {data.exam === "industrial-safety" && <p>모두CBT의 복원·재구성 문제입니다. 원본 정답·해설을 기준으로 저장했습니다.</p>}
-            {record.dateKind === "captured" && <p>학습 중 선택한 답안을 가져온 기록입니다. 표시된 날짜는 가져온 날짜입니다.</p>}
+            {data.exam === "industrial-safety" && <p>모두CBT 복원·재구성 문제 · 원본 정답 및 해설 기준</p>}
+            {record.dateKind === "captured" && <p>가져온 답안 · 불러온 날짜 기준</p>}
             <div className="sr-between">
               <select aria-label="시험 회차" value={records.indexOf(record)} onChange={e => {
                 setIndex(Number(e.target.value));
@@ -96,7 +97,7 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
                 </button>
               ))}
             </div>
-            <small>마지막으로 고른 답을 기준으로 채점합니다. 다시 맞히면 오답 목록에서 빠지고, 틀리면 다시 들어갑니다.</small>
+            <small>마지막 답안 기준 채점 · 정답 시 오답 목록에서 제외</small>
           </section>
           <PaperReader key={JSON.stringify([mode, record.id, subject])} data={data} record={record}
             wrong={wrong} list={list.filter(q => !subject || Math.ceil(q.number / 20) === subject)} />
@@ -128,9 +129,9 @@ function PaperReader({ data, record, list, wrong }: {
   }
   const navigation = (
     <div className="sr-between">
-      <button disabled={!previous} onClick={() => previous && go(previous.number)}>이전 문제</button>
+      <button aria-label="이전 문제" title="이전 문제" disabled={!previous} onClick={() => previous && go(previous.number)}><ArrowLeft size={18} /></button>
       <span>{position >= 0 ? `${position + 1} / ${list.length}` : `남은 오답 ${list.length}개`}</span>
-      {next ? <button onClick={() => go(next.number)}>다음 문제</button>
+      {next ? <button aria-label="다음 문제" title="다음 문제" onClick={() => go(next.number)}><ArrowRight size={18} /></button>
         : list.length > 0 && list[0].number !== q.number
           ? <button onClick={() => go(list[0].number)}>처음으로</button>
           : <span>{wrong && !list.length ? "복습 완료" : "마지막 문제"}</span>}

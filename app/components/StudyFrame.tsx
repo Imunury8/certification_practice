@@ -8,7 +8,6 @@ import {
   Layers,
   Menu,
   LayoutDashboard,
-  Library,
   ListChecks,
   NotebookPen,
   Settings,
@@ -24,7 +23,6 @@ import styles from "./StudyFrame.module.css";
 export const menu = [
   ["home", "대시보드", LayoutDashboard],
   ["learn", "개념 학습", BookOpen],
-  ["keywords", "핵심 키워드", Library],
   ["formula", "공식 계산기", Sigma],
   ["cards", "암기 카드", Layers],
   ["questions", "문제 풀이", ListChecks],

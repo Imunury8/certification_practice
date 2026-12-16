@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight, RotateCw, Shuffle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { calculate, formulas, type Formula } from "@/lib/formulas";
@@ -18,14 +19,12 @@ import type { Route } from "./StudyRoom";
 
 type Catalogue = ReturnType<typeof course>;
 export function Cards({
-  keywords,
   subjects,
   data,
   patch,
   href,
   now,
 }: {
-  keywords: boolean;
   subjects: Catalogue["subjects"];
   data: Progress;
   patch: (id: string, n: Note) => void;
@@ -33,7 +32,6 @@ export function Cards({
   now: number;
 }) {
   const [subject, select] = useState("");
-  const [search, find] = useState("");
   const [filter, setFilter] = useState("");
   const [index, go] = useState(0);
   const [flipped, flip] = useState(false);
@@ -44,8 +42,6 @@ export function Cards({
     .flatMap((s) => s.lessons)
     .filter((l) => {
       const n = data.notes[l.id];
-      if (keywords && !(l.term + " " + l.summary).toLowerCase().includes(search.trim().toLowerCase()))
-        return false;
       if (filter === "weak") return n?.status === "복습 필요";
       if (filter === "due") return !!n?.due && n.due <= now;
       if (filter === "unknown") return !n?.known;
@@ -61,17 +57,8 @@ export function Cards({
     tell("");
   }
   return (
-    <section className={keywords ? "sr-panel sr-keywords" : "sr-panel"}>
+    <section className="sr-panel">
       <div className="sr-actions">
-        {keywords && (
-          <input
-            type="search"
-            aria-label="키워드 검색"
-            placeholder="키워드 검색"
-            value={search}
-            onChange={(e) => find(e.target.value)}
-          />
-        )}
         <select
           aria-label="과목"
           value={subject}
@@ -95,50 +82,18 @@ export function Cards({
             move(0);
           }}
         >
-          <option value="">전체 {keywords ? "키워드" : "카드"}</option>
+          <option value="">전체 카드</option>
           <option value="unknown">미암기</option>
           <option value="weak">복습 필요</option>
           <option value="due">복습 시간 도래</option>
         </select>
-        {!keywords && (
-          <button
-            onClick={() => {
-              sort(
-                shuffle(
-                  lessons.map((l) => l.id),
-                  Math.random,
-                ),
-              );
-              move(0);
-            }}
-          >
-            무작위 섞기
-          </button>
-        )}
+        <button aria-label="무작위 섞기" title="무작위 섞기" onClick={() => { sort(shuffle(lessons.map(l => l.id), Math.random)); move(0); }}>
+          <Shuffle size={17} />
+        </button>
       </div>
       {message && <p role="status">{message}</p>}
       {!length ? (
-        <p>조건에 맞는 항목이 없습니다.</p>
-      ) : keywords ? (
-        lessons.map((l) => (
-          <details key={l.id}>
-            <summary>
-              {l.term}
-              {data.notes[l.id]?.known && <small>암기 완료</small>}
-            </summary>
-            <p>{l.summary}</p>
-            <p>{l.examTip}</p>
-            <div className="sr-between">
-              <Link href={href("learn", l.id)}>상세 이론</Link>
-              <button
-                aria-pressed={!!data.notes[l.id]?.known}
-                onClick={() => patch(l.id, { known: !data.notes[l.id]?.known })}
-              >
-                암기 완료
-              </button>
-            </div>
-          </details>
-        ))
+        <p>검색 결과 없음</p>
       ) : (
         <>
           <div className="sr-between">
@@ -151,13 +106,13 @@ export function Cards({
             <small>{flipped ? "정의와 암기 포인트" : "핵심 개념"}</small>
             <strong>{flipped ? current.summary : current.term}</strong>
             {flipped && <span>{current.examTip}</span>}
-            <small>카드 뒤집기 ↻</small>
+            <RotateCw size={18} aria-label="카드 뒤집기" />
           </button>
           {data.notes[current.id]?.due && (
             <p>다음 복습 {new Date(data.notes[current.id].due!).toLocaleString("ko-KR")}</p>
           )}
           <div className="sr-actions">
-            <button onClick={() => move((pos + length - 1) % length)}>이전</button>
+            <button aria-label="이전 카드" title="이전 카드" onClick={() => move((pos + length - 1) % length)}><ArrowLeft size={17} /></button>
             {ratings.map((r) => (
               <button
                 key={r}
@@ -173,7 +128,7 @@ export function Cards({
                 {r}
               </button>
             ))}
-            <button onClick={() => move(pos + 1)}>다음</button>
+            <button aria-label="다음 카드" title="다음 카드" onClick={() => move(pos + 1)}><ArrowRight size={17} /></button>
           </div>
         </>
       )}
@@ -226,7 +181,7 @@ export function Practice({
       )}
       {!current && (
         <section className="sr-panel">
-          <p>표시할 문제가 없습니다.</p>
+          <p>문제 없음</p>
           <Link href={"/exams/" + data.exam + "/questions"}>문제 풀기 →</Link>
         </section>
       )}
@@ -245,9 +200,9 @@ export function Practice({
       })}
       {single && list.length > 0 && (
         <div className="sr-between">
-          <button disabled={position <= 0} onClick={() => setActiveId(list[position - 1].id)}>이전 문제</button>
+          <button aria-label="이전 문제" title="이전 문제" disabled={position <= 0} onClick={() => setActiveId(list[position - 1].id)}><ArrowLeft size={18} /></button>
           <span>{position < 0 ? "복습 완료" : `${position + 1} / ${list.length}`}</span>
-          <button disabled={position === list.length - 1} onClick={() => setActiveId(list[position + 1].id)}>다음 문제</button>
+          <button aria-label="다음 문제" title="다음 문제" disabled={position === list.length - 1} onClick={() => setActiveId(list[position + 1].id)}><ArrowRight size={18} /></button>
         </div>
       )}
     </div>
@@ -382,8 +337,7 @@ export function Preferences({ data }: { data: Progress }) {
       />
       <h3>학습 기록 관리</h3>
       <p>
-        이 브라우저에 저장된 현재 시험의 진도, 메모, 카드, 풀이 결과와 시험일을 관리합니다. 학습 계획과 출제
-        순서는 별도로 보관됩니다.
+        현재 시험의 브라우저 기록만 백업합니다. 학습 계획과 출제 순서는 제외됩니다.
       </p>
       <div className="sr-actions">
         <button

@@ -89,7 +89,7 @@ export function ConceptCard({ item, anchor, showDiagramFirst, studyHref, visualL
             <div className="concept-table-block" key={example.caption}>
               {example.comparison && (
                 <p className="concept-comparison-hint" id={`${anchor}-table-hint-${tableIndex}`}>
-                  좌우로 밀어 비교하세요. 류 이름은 고정되어 있고, 제4류의 /는 비수용성 / 수용성 순서입니다.
+                  제4류 표기 순서 · 비수용성 / 수용성
                 </p>
               )}
               <div className="concept-table-scroll" tabIndex={0} role="region" aria-label={example.caption} aria-describedby={example.comparison ? `${anchor}-table-hint-${tableIndex}` : undefined}>
