@@ -20,7 +20,7 @@ import {
 import { localDateKey, type PlannerConcept } from "@/lib/studyPlanner";
 import type { ExamInfo } from "@/lib/types";
 import { ConceptCard } from "./ConceptCard";
-import { ModuNotebook } from "./ModuNotebook";
+import { ExamNotebook } from "./ExamNotebook";
 import { Cards, Practice, Preferences, Calculators } from "./StudyTools";
 
 export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: string; id?: string }) {
@@ -128,7 +128,8 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
   const questions = term
     ? exercises.filter((q) => matches([q.keyword, q.prompt, q.answer, q.explanation, ...(q.choices ?? [])]))
     : [];
-  const title = view === "practice" ? "연습문제" : active[1];
+  const title = view === "practice" ? "연습문제"
+    : view === "wrong" && exam.id === "hazmat-industrial" && id === "all" ? "전체 문제" : active[1];
   return (
     <StudyFrame examId={exam.id} view={view} onNavigate={()=>setQuery("")}>
         <section
@@ -354,10 +355,10 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                 />
               )}
               {now > 0 && view === "wrong" && exam.id === "hazmat-industrial" && (
-                <ModuNotebook data={data} mode={id} href={href} />
+                <ExamNotebook data={data} mode={id} href={href} />
               )}
               {now > 0 && (view === "practice" || (view === "wrong" &&
-                (exam.id !== "hazmat-industrial" || (id !== "modu" && id !== "all")))) && (
+                (exam.id !== "hazmat-industrial" || (id !== "papers" && id !== "modu" && id !== "all")))) && (
                 <Practice
                   key={id ?? view}
                   catalogue={catalogue}

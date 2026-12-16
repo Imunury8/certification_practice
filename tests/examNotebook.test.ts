@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { notebookPapers, paperChoice, paperLabel, paperMistake, paperQuestionKey, paperTitle } from "../lib/examNotebook";
+import { empty, grade, parseProgress } from "../lib/learning";
+
+test("round names use the same year and round format without rewriting saved titles", () => {
+  const record = { date: "2026-01-01", title: "위험물산업기사 필기 · 2026년 1회차" };
+  assert.equal(paperLabel(record), "2026-01-01 · 2026년 1회차");
+  assert.equal(record.title, "위험물산업기사 필기 · 2026년 1회차");
+  assert.equal(paperLabel({ date: "2026-01-02", title: "2025년 3회 · 14:12" }), "2026-01-02 · 2025년 3회차");
+  assert.equal(paperTitle("[위험물산업기사 필기] 26년 01회차"), "2026년 1회차");
+  assert.equal(paperTitle("99년 2회"), "1999년 2회차");
+  assert.equal(paperLabel({ title: "2026년 1회차" }), "2026년 1회차");
+  assert.equal(paperTitle("  직접 작성한 모의고사  "), "직접 작성한 모의고사");
+});
+
+test("a new browser can practice all 60 local questions without an imported attempt", () => {
+  const papers = notebookPapers(empty("hazmat-industrial"));
+  assert.equal(papers.length, 1);
+  assert.equal(papers[0].title, "2026년 1회차");
+  assert.equal(papers[0].date, undefined);
+  assert.equal(papers[0].questions.length, 60);
+  for (const q of papers[0].questions) {
+    assert.equal(paperChoice(q), 0);
+    assert.equal(paperMistake(q), false);
+  }
+  assert.equal(notebookPapers(empty("fire-manager")).length, 0);
+});
+
+test("existing attempts take precedence over the matching local bank and stay intact", () => {
+  const data = empty("hazmat-industrial");
+  const source = notebookPapers(data)[0];
+  const questions = source.questions.map((q, i) => ({ ...q, selected: i % 4 ? q.answer : q.answer % 4 + 1 }));
+  data.modu = [{ date: "2026-01-01", title: "위험물산업기사 필기 · 2026년 1회차", questions }];
+  const before = JSON.stringify(data);
+  const papers = notebookPapers(data);
+  assert.equal(papers.length, 1);
+  assert.equal(papers[0].date, "2026-01-01");
+  assert.equal(papers[0].questions.filter(q => paperMistake(q)).length, 15);
+  assert.equal(JSON.stringify(data), before);
+  data.modu.push({ ...data.modu[0], date: "2026-01-02" });
+  const [first, second] = notebookPapers(data);
+  assert.notEqual(paperQuestionKey(first, 1), paperQuestionKey(second, 1));
+  assert.notEqual(paperQuestionKey(first, 1), paperQuestionKey(first, 2));
+});
+
+test("native grading persists mistakes across reloads and correct reviews clear the notebook", () => {
+  const data = empty("hazmat-industrial");
+  const paper = notebookPapers(data)[0];
+  const q = paper.questions[0];
+  const key = paperQuestionKey(paper, q.number);
+  const wrong = q.answer % 4 + 1;
+  data.results[key] = grade(undefined, String(wrong), false, 1);
+  const restored = parseProgress(JSON.stringify(data), data.exam);
+  const restoredPaper = notebookPapers(restored)[0];
+  assert.equal(paperQuestionKey(restoredPaper, q.number), key);
+  assert.equal(paperChoice(q, restored.results[key]), wrong);
+  assert.equal(paperMistake(q, restored.results[key]), true);
+  restored.results[key] = grade(restored.results[key], String(q.answer), true, 2);
+  assert.equal(paperChoice(q, restored.results[key]), q.answer);
+  assert.equal(paperMistake(q, restored.results[key]), false);
+  assert.equal(q.selected, undefined);
+  assert.equal(restored.results[key].total, 2);
+  assert.equal(restored.results[key].misses, 1);
+});
