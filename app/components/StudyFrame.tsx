@@ -26,7 +26,7 @@ export const menu = [
   ["formula", "공식 계산기", Sigma],
   ["cards", "암기 카드", Layers],
   ["questions", "문제 풀이", ListChecks],
-  ["wrong", "오답 노트", NotebookPen],
+  ["wrong", "CBT 문제풀이", NotebookPen],
   ["stars", "즐겨찾기", Star],
   ["settings", "설정", Settings],
 ] as const;

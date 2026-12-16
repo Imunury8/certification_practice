@@ -37,10 +37,10 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
   }
   return (
     <section className="sr-stack modu-book">
-      <nav className="sr-actions" aria-label="오답 노트 구분">
+      <nav className="sr-actions" aria-label="CBT 문제풀이 구분">
         <Link href={href("wrong")} aria-current={!all && !wrong ? "page" : undefined}>연습문제 오답</Link>
         <Link href={href("wrong", "all")} aria-current={all ? "page" : undefined}>전체 문제 {questions.length || ""}</Link>
-        <Link href={href("wrong", "papers")} aria-current={wrong ? "page" : undefined}>회차별 오답노트 {record && mistakes.length}</Link>
+        <Link href={href("wrong", "papers")} aria-current={wrong ? "page" : undefined}>회차별 오답 {record && mistakes.length}</Link>
       </nav>
       {(all || wrong) && <>
         <details className="sr-panel" key={records.length} open={!record}>
@@ -96,7 +96,7 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
                 </button>
               ))}
             </div>
-            <small>마지막으로 고른 답을 기준으로 채점합니다. 다시 맞히면 오답노트에서 빠지고, 틀리면 다시 들어갑니다.</small>
+            <small>마지막으로 고른 답을 기준으로 채점합니다. 다시 맞히면 오답 목록에서 빠지고, 틀리면 다시 들어갑니다.</small>
           </section>
           <PaperReader key={JSON.stringify([mode, record.id, subject])} data={data} record={record}
             wrong={wrong} list={list.filter(q => !subject || Math.ceil(q.number / 20) === subject)} />
