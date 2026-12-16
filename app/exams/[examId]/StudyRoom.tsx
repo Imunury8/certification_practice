@@ -395,8 +395,19 @@ function Lesson({
 }) {
   const index = lessons.indexOf(lesson);
   const section = CONCEPTS_BY_EXAM[lesson.examId].find((s) => s.topicId === lesson.topicId);
+  const navigation = (
+    <nav className="sr-between" aria-label="개념 이동">
+      {index > 0 ? <Link href={href("learn", lessons[index - 1].id)}>← 이전 개념</Link> : <span />}
+      {index + 1 < lessons.length ? (
+        <Link href={href("learn", lessons[index + 1].id)}>다음 개념 →</Link>
+      ) : (
+        <Link href={href("home")}>대시보드 →</Link>
+      )}
+    </nav>
+  );
   return (
     <section className="sr-stack">
+      {navigation}
       <div className="sr-between">
         <Link href={href("learn", lesson.topicId)}>← {lesson.topicName}</Link>
         <button aria-pressed={!!note.star} onClick={() => update({ star: !note.star })}>
@@ -419,6 +430,7 @@ function Lesson({
         ))}
       </div>
       <ConceptCard visualLesson item={lesson} anchor="lesson" showDiagramFirst={false} />
+      {navigation}
       <section className="sr-panel">
         <h2>개인 메모</h2>
         <textarea
@@ -446,14 +458,6 @@ function Lesson({
           </Link>
         )}
       </section>
-      <div className="sr-between">
-        {index > 0 ? <Link href={href("learn", lessons[index - 1].id)}>← 이전 개념</Link> : <span />}
-        {index + 1 < lessons.length ? (
-          <Link href={href("learn", lessons[index + 1].id)}>다음 개념 →</Link>
-        ) : (
-          <Link href={href("home")}>대시보드 →</Link>
-        )}
-      </div>
     </section>
   );
 }
