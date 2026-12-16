@@ -8,7 +8,7 @@
   </defs>
 
   <rect x="1" y="1" width="718" height="318" rx="20" fill="#f8fafc" stroke="#cbd5e1" />
-  <g font-family="'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif">
     <text x="30" y="39" fill="#172d44" font-size="24" font-weight="750">안전거리와 보유공지</text>
     <text x="30" y="66" fill="#475569" font-size="15">시설 바깥에 남겨 두는 공간과 보호 대상까지의 거리</text>
 

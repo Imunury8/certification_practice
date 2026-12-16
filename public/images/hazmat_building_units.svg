@@ -5,7 +5,7 @@
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#435972"/></marker>
   </defs>
   <rect width="720" height="352" rx="18" fill="#eff4f9"/>
-  <g font-family="Malgun Gothic, sans-serif" text-anchor="middle" fill="#142b45">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" text-anchor="middle" fill="#142b45">
     <text x="360" y="36" font-size="28" font-weight="700">취급소 · 외벽이 내화구조인 경우</text>
     <rect x="16" y="60" width="200" height="204" rx="14" fill="#fff" stroke="#cad5e1"/>
     <rect x="260" y="60" width="200" height="204" rx="14" fill="#fff" stroke="#cad5e1"/>

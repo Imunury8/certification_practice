@@ -2,7 +2,7 @@
   <title id="title">수성막포와 내알코올포의 액면 단면</title>
   <desc id="desc">왼쪽은 휘발유 위에 수성막과 포층이 형성된 모습입니다. 오른쪽은 아세톤과 포층 사이에 고분자형 내알코올포의 보호막이 생긴 모습입니다.</desc>
   <rect width="720" height="300" rx="18" fill="#eff4f9"/>
-  <g font-family="system-ui, Malgun Gothic, sans-serif" text-anchor="middle">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" text-anchor="middle">
     <g transform="translate(16 16)">
       <rect width="336" height="268" rx="14" fill="#fff" stroke="#cad5e1"/>
       <text x="168" y="41" font-size="26" font-weight="800" fill="#142b45">수성막포 (AFFF)</text>

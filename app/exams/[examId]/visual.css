@@ -48,7 +48,7 @@
   display: block;
   width: 100%;
   height: auto;
-  font-family: Arial, "Malgun Gothic", sans-serif;
+  font-family: inherit;
 }
 .lv-diagram span {
   display: block;

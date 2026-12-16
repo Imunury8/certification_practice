@@ -4,7 +4,7 @@
   <!-- Left Diagram: 오른꼬리 분포 -->
   <g transform="translate(10, 10)">
     <!-- Header Title -->
-    <text x="180" y="36" font-family="'Pretendard', sans-serif" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">최빈값 &lt; 중앙값 &lt; 평균</text>
+    <text x="180" y="36" font-family="Noto Sans KR, Noto Sans, sans-serif" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">최빈값 &lt; 중앙값 &lt; 평균</text>
     
     <!-- Axes -->
     <line x1="35" y1="260" x2="345" y2="260" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
@@ -22,14 +22,14 @@
     <line x1="190" y1="182" x2="190" y2="252" stroke="#334155" stroke-width="2" marker-end="url(#arrow-dark)" />
 
     <!-- Bottom Title -->
-    <text x="190" y="300" font-family="'Pretendard', sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">오른꼬리 분포</text>
-    <text x="190" y="322" font-family="'Pretendard', sans-serif" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">(양의 왜도, Skewness &gt; 0)</text>
+    <text x="190" y="300" font-family="Noto Sans KR, Noto Sans, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">오른꼬리 분포</text>
+    <text x="190" y="322" font-family="Noto Sans KR, Noto Sans, sans-serif" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">(양의 왜도, Skewness &gt; 0)</text>
   </g>
 
   <!-- Right Diagram: 왼꼬리 분포 -->
   <g transform="translate(390, 10)">
     <!-- Header Title -->
-    <text x="180" y="36" font-family="'Pretendard', sans-serif" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">평균 &lt; 중앙값 &lt; 최빈값</text>
+    <text x="180" y="36" font-family="Noto Sans KR, Noto Sans, sans-serif" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">평균 &lt; 중앙값 &lt; 최빈값</text>
 
     <!-- Axes -->
     <line x1="25" y1="260" x2="335" y2="260" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
@@ -47,8 +47,8 @@
     <line x1="260" y1="108" x2="260" y2="252" stroke="#7ab885" stroke-width="2.5" stroke-dasharray="3,3" marker-end="url(#arrow-green)" />
 
     <!-- Bottom Title -->
-    <text x="175" y="300" font-family="'Pretendard', sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">왼꼬리 분포</text>
-    <text x="175" y="322" font-family="'Pretendard', sans-serif" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">(음의 왜도, Skewness &lt; 0)</text>
+    <text x="175" y="300" font-family="Noto Sans KR, Noto Sans, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">왼꼬리 분포</text>
+    <text x="175" y="322" font-family="Noto Sans KR, Noto Sans, sans-serif" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">(음의 왜도, Skewness &lt; 0)</text>
   </g>
 
   <!-- Marker Definitions -->

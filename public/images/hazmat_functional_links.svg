@@ -2,7 +2,7 @@
   <title id="title">알코올의 산화와 에스터화로 연결되는 작용기</title>
   <desc id="desc">1차 알코올인 에탄올(CH₃CH₂OH)을 산화하면 아세트알데하이드(CH₃CHO)를 얻을 수 있고, 더 산화하면 아세트산(CH₃COOH)이 됩니다. 2차 알코올인 2-프로판올(CH₃CH(OH)CH₃)을 산화하면 케톤인 아세톤(CH₃COCH₃)이 됩니다. 아세트산(CH₃COOH)과 에탄올(CH₃CH₂OH)의 에스터화는 아세트산 에틸(CH₃COOCH₂CH₃)과 물(H₂O)을 생성하는 가역 반응입니다.</desc>
   <rect width="720" height="458" rx="18" fill="#eff4f9"/>
-  <g font-family="system-ui, Malgun Gothic, sans-serif">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif">
     <rect x="18" y="18" width="684" height="134" rx="13" fill="#e3edf9" stroke="#bad0e7"/>
     <g fill="#244e7c">
       <text x="36" y="51" font-size="25" font-weight="800">1차 알코올 → 알데하이드 → 카복실산</text>

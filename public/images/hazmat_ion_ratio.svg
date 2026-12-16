@@ -2,7 +2,7 @@
   <title id="title">황산 알루미늄의 전하 균형</title>
   <desc id="desc">알루미늄 이온 두 개의 전하 합은 플러스 6, 황산 이온 세 개의 전하 합은 마이너스 6입니다. 두 전하를 합하면 0이며 화학식은 Al₂(SO₄)₃입니다.</desc>
   <rect width="720" height="230" rx="18" fill="#eff4f9"/>
-  <g font-family="system-ui, Malgun Gothic, sans-serif" text-anchor="middle">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" text-anchor="middle">
     <rect x="18" y="17" width="300" height="104" rx="13" fill="#e3edf9" stroke="#bad0e7"/>
     <rect x="402" y="17" width="300" height="104" rx="13" fill="#dcf0eb" stroke="#add3ca"/>
     <text x="168" y="61" fill="#244e7c" font-size="34" font-weight="800">2 × Al³⁺</text>

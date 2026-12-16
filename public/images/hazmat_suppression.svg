@@ -2,7 +2,7 @@
   <title id="title">네 가지 소화 원리</title>
   <desc id="desc">연료를 끊으면 제거소화, 산소를 줄이면 질식소화, 열을 빼앗으면 냉각소화, 연쇄반응을 끊으면 억제소화입니다.</desc>
   <rect width="720" height="308" rx="18" fill="#eff4f9"/>
-  <g font-family="system-ui, Malgun Gothic, sans-serif">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif">
     <g transform="translate(16 16)">
       <rect width="336" height="130" rx="14" fill="#fff" stroke="#cad5e1"/>
       <circle cx="64" cy="65" r="39" fill="#fde9d9"/>

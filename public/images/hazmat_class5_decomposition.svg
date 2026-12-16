@@ -7,7 +7,7 @@
     <marker id="coolArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#15776b"/></marker>
   </defs>
   <rect width="720" height="352" rx="18" fill="#eff4f9"/>
-  <g font-family="Malgun Gothic, sans-serif" text-anchor="middle" fill="#142b45">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" text-anchor="middle" fill="#142b45">
     <text x="360" y="35" font-size="28" font-weight="700">제5류 · 분해열이 분해를 촉진</text>
     <text x="486" y="68" font-size="24" font-weight="700" fill="#963b16">분해 촉진</text>
     <path d="M604 103V79H356v24" fill="none" stroke="#ad541d" stroke-width="3" stroke-linejoin="round" marker-end="url(#heatArrow)"/>

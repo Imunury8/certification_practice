@@ -2,7 +2,7 @@
   <title id="title">예측 오차와 RMSE</title>
   <desc id="desc">관측값과 예측값의 차이가 3과 −4인 두 관측치에서 RMSE는 약 3.54이다.</desc>
   <rect width="800" height="300" fill="#f2f7fd"/>
-  <g font-family="Arial,Malgun Gothic,sans-serif" fill="#16375a" font-size="18">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" fill="#16375a" font-size="18">
     <path d="M62 30V242H385" stroke="#16375a" stroke-width="3" fill="none"/>
     <path d="M78 216L368 42" stroke="#087f88" stroke-width="4"/>
     <path d="M138 180V120M298 84V164" stroke="#d84d23" stroke-dasharray="6 3" stroke-width="4"/>

@@ -7,7 +7,7 @@
     </marker>
   </defs>
   <rect width="760" height="850" rx="18" fill="#eff4f9"/>
-  <g font-family="system-ui, Malgun Gothic, sans-serif">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif">
     <text x="32" y="37" fill="#142b45" font-size="27" font-weight="800">시설을 알리는 표지</text>
     <text x="32" y="65" fill="#435972" font-size="22">보기 쉬운 곳에 설치</text>
 

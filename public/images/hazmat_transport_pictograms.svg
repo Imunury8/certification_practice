@@ -62,7 +62,7 @@
   </defs>
 
   <rect width="760" height="1285" rx="18" fill="#eff4f9"/>
-  <g font-family="system-ui, Malgun Gothic, sans-serif" text-anchor="middle">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" text-anchor="middle">
     <text x="380" y="38" fill="#142b45" font-size="29" font-weight="800">위험물 운송·운반 경고 그림문자</text>
     <text x="380" y="73" fill="#244e7c" font-size="23" font-weight="700">한 변 25 cm 이상 · 하단 번호 높이 2.5 cm 이상</text>
     <text x="380" y="102" fill="#435972" font-size="20">국제 운송 분류·구분에 따른 대표 도식</text>

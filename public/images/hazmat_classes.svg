@@ -2,7 +2,7 @@
   <title id="title">위험물 제1~6류 분류 지도</title>
   <desc id="desc">제1류와 제6류는 산화성, 제2류와 제4류는 가연성 고체와 인화성 액체입니다. 제3류는 자연발화성과 금수성, 제5류는 자기반응성을 확인합니다.</desc>
   <rect width="720" height="304" rx="18" fill="#f1f5f9"/>
-  <g font-family="system-ui, Malgun Gothic, sans-serif">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif">
     <g transform="translate(16 16)">
       <rect width="220" height="272" rx="14" fill="#fff" stroke="#cad5e1"/>
       <path d="M14 0h192a14 14 0 0 1 14 14v38H0V14A14 14 0 0 1 14 0Z" fill="#d9eee9"/>

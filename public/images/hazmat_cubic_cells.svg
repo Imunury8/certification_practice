@@ -22,7 +22,7 @@
   </defs>
 
   <rect width="720" height="355" rx="18" fill="#eff4f9"/>
-  <g font-family="system-ui, Malgun Gothic, sans-serif" text-anchor="middle">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" text-anchor="middle">
     <g transform="translate(16)">
       <rect y="17" width="224" height="285" rx="13" fill="#fff" stroke="#bad0e7"/>
       <text x="112" y="53" fill="#244e7c" font-size="29" font-weight="750">단순 입방</text>

@@ -6,7 +6,7 @@
     <marker id="vaporArrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="m0 0 7 3.5L0 7Z" fill="#ad541d"/></marker>
   </defs>
   <rect width="720" height="352" rx="18" fill="#eff4f9"/>
-  <g font-family="Malgun Gothic, sans-serif" text-anchor="middle" fill="#142b45">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" text-anchor="middle" fill="#142b45">
     <text x="360" y="36" font-size="28" font-weight="700">제4류 · 액체 위의 증기가 인화</text>
     <rect x="16" y="60" width="200" height="202" rx="14" fill="#fff" stroke="#cad5e1"/>
     <rect x="260" y="60" width="200" height="202" rx="14" fill="#fff" stroke="#cad5e1"/>

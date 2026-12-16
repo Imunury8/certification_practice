@@ -2,7 +2,7 @@
   <title id="title">제4류·제5류·제6류의 화재 위험 역할 비교</title>
   <desc id="desc">제4류 인화성 액체는 연료 역할을 하며 증기가 공기와 섞여 연소합니다. 제5류 자기반응성 물질은 자기분해로 열과 가스가 발생할 수 있습니다. 제6류 산화성 액체는 산화제로서 가연물의 연소를 촉진합니다. 물질 자체가 비가연성이어도 화재 위험이 없다는 뜻은 아닙니다.</desc>
   <rect width="720" height="352" rx="18" fill="#eff4f9"/>
-  <g font-family="Malgun Gothic, sans-serif" fill="#142b45">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" fill="#142b45">
     <text x="360" y="35" text-anchor="middle" font-size="28" font-weight="700">제4·5·6류 · 화재에서의 역할</text>
     <rect x="16" y="54" width="688" height="76" rx="14" fill="#fff" stroke="#cad5e1"/>
     <rect x="16" y="140" width="688" height="76" rx="14" fill="#fff" stroke="#cad5e1"/>

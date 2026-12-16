@@ -3,7 +3,7 @@
   <desc id="desc">위에서 아래로 응용, 표현, 세션, 전송, 네트워크, 데이터 링크, 물리 계층을 보여줍니다. 각 계층의 역할, 예시, 전송 단위를 표시합니다. 송신은 7에서 1로 캡슐화하고 수신은 1에서 7로 역캡슐화합니다.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10" fill="#475569"/></marker>
-    <style>text{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;fill:#183047}.name{font-size:23px;font-weight:700}.sub{font-size:15px;fill:#526579}.role{font-size:19px;font-weight:700}.example{font-size:15px;fill:#526579}.pdu{font-size:17px;font-weight:700}.number{font-size:30px;font-weight:800;fill:white}.icon{fill:none;stroke:#183047;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>
+    <style>text{font-family: "Noto Sans KR", "Noto Sans", sans-serif;fill:#183047}.name{font-size:23px;font-weight:700}.sub{font-size:15px;fill:#526579}.role{font-size:19px;font-weight:700}.example{font-size:15px;fill:#526579}.pdu{font-size:17px;font-weight:700}.number{font-size:30px;font-weight:800;fill:white}.icon{fill:none;stroke:#183047;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>
   </defs>
   <rect width="1100" height="960" rx="24" fill="#f8fafc"/>
   <text x="42" y="53" font-size="28" font-weight="800">OSI 7계층 · 메시지에서 신호까지</text>

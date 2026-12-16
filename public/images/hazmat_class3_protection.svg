@@ -2,7 +2,7 @@
   <title id="title">제3류 위험물에 맞는 보호액과 불활성가스</title>
   <desc id="desc">황린은 공기와의 접촉을 피하도록 물속에 저장합니다. 나트륨과 칼륨은 물과 반응하므로 물 접촉을 금지하며 등유 등 적합한 보호액을 사용합니다. 알킬알루미늄은 공기와 수분을 차단하도록 적합한 불활성가스를 봉입합니다. 물방울에 금지 표시가 있는 대상은 나트륨과 칼륨입니다.</desc>
   <rect width="720" height="352" rx="18" fill="#eff4f9"/>
-  <g font-family="Malgun Gothic, sans-serif" text-anchor="middle" fill="#142b45">
+  <g font-family="Noto Sans KR, Noto Sans, sans-serif" text-anchor="middle" fill="#142b45">
     <text x="360" y="36" font-size="28" font-weight="700">제3류 · 물질에 맞는 보호 방법</text>
     <rect x="16" y="60" width="216" height="228" rx="14" fill="#fff" stroke="#cad5e1"/>
     <rect x="252" y="60" width="216" height="228" rx="14" fill="#fff" stroke="#cad5e1"/>
