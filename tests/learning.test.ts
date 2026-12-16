@@ -3,9 +3,23 @@ import { lessonVisuals } from "../lib/lessonVisuals";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { course, stats } from "../lib/course";
-import { dayLabel, empty, grade, parseProgress, review, enabled } from "../lib/learning";
+import { dayLabel, empty, grade, parseProgress, review, enabled, importRecord } from "../lib/learning";
 import { calculate, formulas } from "../lib/formulas";
 import { EXAMS } from "../lib/exams";
+
+test("CBT records survive backup without changing practice results", () => {
+  const questions = Array.from({ length: 60 }, (_, i) => ({
+    number: i + 1, prompt: "문제", choices: ["가", "나", "다", "라"],
+    selected: 1, answer: 2, explanation: "해설",
+  }));
+  const record = { date: "2026-01-01", title: "연습", questions };
+  const data = { ...empty("hazmat-industrial"), modu: [importRecord(JSON.stringify(record))] };
+  assert.deepEqual(parseProgress(JSON.stringify(data), data.exam), data);
+  assert.throws(() => importRecord(JSON.stringify({ ...record, questions: questions.slice(1) })));
+  questions[0].selected = 5;
+  assert.throws(() => importRecord(JSON.stringify(record)));
+  assert.throws(() => parseProgress(JSON.stringify({ ...data, modu: [record] }), data.exam));
+});
 
 test("course groups cover every lesson and graded question exactly once", () => {
   for (const exam of EXAMS.filter((e) => enabled(e.id))) {

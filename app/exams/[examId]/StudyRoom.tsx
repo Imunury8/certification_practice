@@ -20,6 +20,7 @@ import {
 import { localDateKey, type PlannerConcept } from "@/lib/studyPlanner";
 import type { ExamInfo } from "@/lib/types";
 import { ConceptCard } from "./ConceptCard";
+import { ModuNotebook } from "./ModuNotebook";
 import { Cards, Practice, Preferences, Calculators } from "./StudyTools";
 
 export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: string; id?: string }) {
@@ -352,7 +353,11 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                   now={now}
                 />
               )}
-              {now > 0 && (view === "wrong" || view === "practice") && (
+              {now > 0 && view === "wrong" && exam.id === "hazmat-industrial" && (
+                <ModuNotebook data={data} mode={id} href={href} />
+              )}
+              {now > 0 && (view === "practice" || (view === "wrong" &&
+                (exam.id !== "hazmat-industrial" || (id !== "modu" && id !== "all")))) && (
                 <Practice
                   key={id ?? view}
                   catalogue={catalogue}

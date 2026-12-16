@@ -389,6 +389,53 @@
   gap: 6px;
   min-width: 0;
 }
+.modu-book nav a {
+  padding: 10px 12px;
+  border-bottom: 3px solid transparent;
+  font-weight: 700;
+}
+.modu-book nav a[aria-current] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.modu-book summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 0;
+}
+.modu-book :is(h3, p) {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.modu-choices {
+  display: grid;
+  gap: 8px;
+}
+.study-room .modu-choices button:not(.theme-toggle-btn) {
+  text-align: left;
+  justify-content: flex-start;
+  line-height: 1.6;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+.modu-choices b {
+  margin-left: auto;
+  flex: none;
+}
+.study-room .modu-choices button[data-result="정답"] {
+  border-color: #15966b;
+  background: #15966b17;
+}
+.study-room .modu-choices button[data-result="오답"] {
+  border-color: #d45747;
+  background: #d4574717;
+}
+.modu-tip {
+  padding: 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--panel-soft);
+}
 .study-room button.sr-card {
   width: 100%;
   min-height: 300px;

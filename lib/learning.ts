@@ -21,7 +21,22 @@ export interface Result {
   reviewed?: boolean;
   memo?: string;
 }
+export interface SavedQuestion {
+  number: number;
+  prompt: string;
+  choices: string[];
+  selected: number;
+  answer: number;
+  explanation: string;
+  tip?: string;
+}
+export interface ExamRecord {
+  date: string;
+  title: string;
+  questions: SavedQuestion[];
+}
 export interface Progress {
+  modu?: ExamRecord[];
   exam: ExamId;
   version: 1;
   date: string;
@@ -37,6 +52,21 @@ export function empty(exam: ExamId): Progress {
 
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function isRecordSet(value: unknown): value is ExamRecord {
+  const text = (v: unknown) => typeof v === "string" && !!v.trim();
+  const option = (v: unknown) => count(v) && v >= 1 && v <= 4;
+  return object(value) && typeof value.date === "string" && isValidDateKey(value.date) &&
+    text(value.title) && Array.isArray(value.questions) && value.questions.length === 60 &&
+    value.questions.every((q, i) => object(q) && q.number === i + 1 &&
+      text(q.prompt) && text(q.explanation) && (q.tip === undefined || text(q.tip)) &&
+      Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every(text) &&
+      option(q.selected) && option(q.answer));
+}
+export function importRecord(raw: string): ExamRecord {
+  const record: unknown = JSON.parse(raw);
+  if (!isRecordSet(record)) throw Error("Invalid exam record");
+  return record;
 }
 function count(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 && value < 8640000000000000;
@@ -54,6 +84,7 @@ export function parseProgress(raw: string, exam: ExamId): Progress {
     !object(data) ||
     data.version !== 1 ||
     data.exam !== exam ||
+    ("modu" in data && (!Array.isArray(data.modu) || !data.modu.every(isRecordSet))) ||
     !(data.date === "" || isValidDateKey(data.date)) ||
     !object(data.notes) ||
     !object(data.results) ||
