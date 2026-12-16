@@ -734,3 +734,23 @@
     position: static;
   }
 }
+
+.study-room .sr-keywords {
+  & .sr-actions { margin-bottom: 12px; }
+  & details { margin: 0; padding: 0; }
+  & summary {
+    display: block;
+    list-style: none;
+    padding: 8px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  & summary::-webkit-details-marker { display: none; }
+  & summary:hover, & details[open] summary { color: var(--accent); }
+  & summary small { margin-left: 8px; color: var(--success); }
+  & details p { margin: 0 0 8px; }
+  & .sr-between { padding-bottom: 12px; }
+}
+@media (pointer: coarse) {
+  .study-room .sr-keywords summary { min-height: 44px; display: flex; align-items: center; }
+}

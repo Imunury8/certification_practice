@@ -4,7 +4,7 @@ import { BrainCircuit, Download, FileQuestion, Sparkles } from "lucide-react";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import { getConceptAnchor } from "@/lib/studyPlanner";
-import { recordAnswer } from "@/lib/learning";
+import { enabled, recordAnswer } from "@/lib/learning";
 import { StudyFrame } from "@/app/components/StudyFrame";
 import { HazmatCbt } from "./HazmatCbt";
 import { TOPICS_BY_EXAM } from "@/lib/questionBank";
@@ -166,7 +166,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
               style={{ cursor: "pointer", display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between" }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <BrainCircuit size={22} style={{ color: "var(--primary)" }} />
+                {!enabled(examId) && <BrainCircuit size={22} style={{ color: "var(--primary)" }} />}
                 <h2 style={{ margin: 0, fontSize: "20px" }}>문제 설정</h2>
               </div>
               <button className="collapse-toggle-btn" type="button">
@@ -234,7 +234,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
 
               <div className="actions">
                 <button className="primary-button" onClick={() => handleGenerate(selectedTopic)} type="button">
-                  <Sparkles size={18} />
+                  {!enabled(examId) && <Sparkles size={18} />}
                   문제 생성
                 </button>
                 <button className="secondary-button" onClick={handleExport} type="button">
@@ -256,7 +256,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
               <div className="panel toolbar">
                 <div>
                   <h2>{displayedTopic.name}</h2>
-                  <p>{displayedTopic.description}</p>
+                  {!enabled(examId) && <p>{displayedTopic.description}</p>}
                   <p aria-live="polite">생성된 문제 {questions.length}문항 · 주제별 문제 {getAvailableQuestionCount(examId, displayedTopic.id)}개</p>
                 </div>
               </div>

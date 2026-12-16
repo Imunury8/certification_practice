@@ -61,7 +61,7 @@ export function Cards({
     tell("");
   }
   return (
-    <section className="sr-panel">
+    <section className={keywords ? "sr-panel sr-keywords" : "sr-panel"}>
       <div className="sr-actions">
         {keywords && (
           <input
@@ -116,20 +116,20 @@ export function Cards({
           </button>
         )}
       </div>
-      <p role="status">{message}</p>
+      {message && <p role="status">{message}</p>}
       {!length ? (
         <p>조건에 맞는 항목이 없습니다.</p>
       ) : keywords ? (
         lessons.map((l) => (
           <details key={l.id}>
             <summary>
-              {data.notes[l.id]?.known ? "✓ " : ""}
               {l.term}
+              {data.notes[l.id]?.known && <small>암기 완료</small>}
             </summary>
             <p>{l.summary}</p>
             <p>{l.examTip}</p>
             <div className="sr-between">
-              <Link href={href("learn", l.id)}>상세 이론 →</Link>
+              <Link href={href("learn", l.id)}>상세 이론</Link>
               <button
                 aria-pressed={!!data.notes[l.id]?.known}
                 onClick={() => patch(l.id, { known: !data.notes[l.id]?.known })}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { BarChart3, BookOpen, Boxes, CalendarRange, DropletOff, Droplets, Flame, FlaskConical, Scale, Target, Zap } from "lucide-react";
+import { BarChart3, BookOpen, CalendarRange, Target } from "lucide-react";
 import { ConceptCard } from "../ConceptCard";
 import { AppHeader } from "@/app/components/AppHeader";
 import { CONCEPTS_BY_EXAM } from "@/lib/concepts";
@@ -31,16 +31,16 @@ const behavioralDiagrams = new Set([
   "Interaction Overview Diagram",
 ]);
 
-const HAZMAT_SECTION_STYLE: Partial<Record<ConceptSection["topicId"], { tone: string; icon: typeof Flame }>> = {
-  "hazmat-class1": { tone: "c1", icon: Boxes },
-  "hazmat-class2": { tone: "c2", icon: Flame },
-  "hazmat-class3": { tone: "c3", icon: DropletOff },
-  "hazmat-class4": { tone: "c4", icon: Droplets },
-  "hazmat-class5": { tone: "c5", icon: Zap },
-  "hazmat-class6": { tone: "c6", icon: FlaskConical },
-  "fire-extinction": { tone: "fire", icon: Flame },
-  "hazmat-general-chem": { tone: "chem", icon: FlaskConical },
-  "hazmat-law": { tone: "law", icon: Scale },
+const HAZMAT_TONES: Partial<Record<ConceptSection["topicId"], string>> = {
+  "hazmat-class1": "c1",
+  "hazmat-class2": "c2",
+  "hazmat-class3": "c3",
+  "hazmat-class4": "c4",
+  "hazmat-class5": "c5",
+  "hazmat-class6": "c6",
+  "fire-extinction": "fire",
+  "hazmat-general-chem": "chem",
+  "hazmat-law": "law",
 };
 
 interface ConceptGroup {
@@ -213,13 +213,11 @@ export default function ConceptsPage() {
           <div className="concept-content">
             {conceptSections.filter((section) => section.topicId === activeTopic).map((section) => {
               const topic = topics.find((item) => item.id === section.topicId);
-              const style = HAZMAT_SECTION_STYLE[section.topicId];
-              const SectionIcon = style?.icon ?? BookOpen;
-              const description = section.description ?? (isHazmat ? undefined : topic?.description);
+              const tone = HAZMAT_TONES[section.topicId];
               const groups = getConceptGroups(section);
               return (
                 <article
-                  className={`panel concept-section ${style ? `section-${style.tone}` : ""}`}
+                  className={`panel concept-section ${tone ? `section-${tone}` : ""}`}
                   key={section.topicId}
                   id={section.topicId}
                   role="tabpanel"
@@ -227,16 +225,10 @@ export default function ConceptsPage() {
                   aria-labelledby={`tab-${section.topicId}`}
                 >
                   <div className="section-heading">
-                    {style ? (
-                      <div className={`class-icon-wrapper ${style.tone}`}>
-                        <SectionIcon size={22} aria-hidden="true" />
-                      </div>
-                    ) : (
-                      <SectionIcon size={22} aria-hidden="true" />
-                    )}
+                    {!enabled(examId) && <BookOpen size={22} aria-hidden="true" />}
                     <div className="section-title-wrap">
                       <h2>{section.title ?? topic?.name}</h2>
-                      {description && <p>{description}</p>}
+                      {!enabled(examId) && <p>{section.description ?? topic?.description}</p>}
                       {isSafety && <a className="study-link" href={`/exams/${examId}/questions?topic=${section.topicId}`}>이 과목 4지선다 풀기 →</a>}
                     </div>
                   </div>
@@ -272,7 +264,7 @@ export default function ConceptsPage() {
                       <div className="group-heading">
                         <h3>{group.title}</h3>
                         {!isHazmat && group.items.length > 0 && <span>{group.items.length}개 항목</span>}
-                        {group.description && <p>{group.description}</p>}
+                        {group.description && (!enabled(examId) || section.chapters) && <p>{group.description}</p>}
                       </div>
                       <div className="concept-grid">
                         {group.items.map((item) => (

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Bookmark, CalendarDays, Check, ChevronRight, Search, Star } from "lucide-react";
+import { ArrowRight, Bookmark, CalendarDays, Check, Search, Star } from "lucide-react";
 import { StudyFrame, menu } from "@/app/components/StudyFrame";
 import { course, stats, type Exercise } from "@/lib/course";
 import { CONCEPTS_BY_EXAM } from "@/lib/concepts";
@@ -89,13 +89,12 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
     return (
       <Link className="sr-row" href={href("learn", l.id)} key={l.id}>
         <div>
-          <small>{l.topicName}</small>
+          {(view !== "learn" || term || id === "review") && <small>{l.topicName}</small>}
           <strong>{l.title ?? l.term}</strong>
         </div>
         <span>
           {note(l).star && <Star size={15} fill="currentColor" />}
           {note(l).status ?? statuses[0]}
-          <ChevronRight size={16} />
         </span>
       </Link>
     );
@@ -109,7 +108,6 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
           </small>
           <strong>{q.prompt}</strong>
         </div>
-        <ChevronRight size={18} />
       </Link>
     );
   }
@@ -142,7 +140,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
           <header className="sr-head">
             <h1>{term ? "검색 결과" : title}</h1>
             <label>
-              <Search size={18} />
+              {view !== "keywords" && <Search size={18} />}
               <input
                 type="search"
                 placeholder="개념 · 공식 · 문제 검색"
