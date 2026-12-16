@@ -127,8 +127,10 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
   const questions = term
     ? exercises.filter((q) => matches([q.keyword, q.prompt, q.answer, q.explanation, ...(q.choices ?? [])]))
     : [];
+  const showNotebook = view === "wrong" && supportsExamPapers(exam.id) && id !== "review";
+  const paperMode = id === "papers" || id === "modu" ? "papers" : "all";
   const title = view === "practice" ? "연습문제"
-    : view === "wrong" && supportsExamPapers(exam.id) && id === "all" ? "전체 문제" : active[1];
+    : showNotebook && paperMode === "all" ? "전체 문제" : active[1];
   return (
     <StudyFrame examId={exam.id} view={view} onNavigate={()=>setQuery("")}>
         <section
@@ -249,7 +251,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                         ) : (
                           <p>{summary.attempts ? "오답 없음" : "풀이 기록 없음"}</p>
                         )}
-                        <Link className="sr-text" href={pending.length ? href("wrong") : base + "/questions"}>
+                        <Link className="sr-text" href={pending.length ? href("wrong", "review") : base + "/questions"}>
                           {pending.length ? "오답 " + pending.length + "개 복습" : "문제 풀기"}{" "}
                           <ArrowRight size={15} />
                         </Link>
@@ -343,11 +345,10 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                   now={now}
                 />
               )}
-              {now > 0 && view === "wrong" && supportsExamPapers(exam.id) && (
-                <ExamNotebook data={data} mode={id} href={href} />
+              {now > 0 && showNotebook && (
+                <ExamNotebook data={data} mode={paperMode} href={href} />
               )}
-              {now > 0 && (view === "practice" || (view === "wrong" &&
-                (!supportsExamPapers(exam.id) || (id !== "papers" && id !== "modu" && id !== "all")))) && (
+              {now > 0 && (view === "practice" || (view === "wrong" && !showNotebook)) && (
                 <Practice
                   key={id ?? view}
                   catalogue={catalogue}

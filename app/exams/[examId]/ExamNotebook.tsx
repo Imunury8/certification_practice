@@ -39,7 +39,6 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
   return (
     <section className="sr-stack modu-book">
       <nav className="sr-actions" aria-label="CBT 문제풀이 구분">
-        <Link href={href("wrong")} aria-current={!all && !wrong ? "page" : undefined}>연습문제 오답</Link>
         <Link href={href("wrong", "all")} aria-current={all ? "page" : undefined}>전체 문제 {questions.length || ""}</Link>
         <Link href={href("wrong", "papers")} aria-current={wrong ? "page" : undefined}>회차별 오답 {record && mistakes.length}</Link>
       </nav>
