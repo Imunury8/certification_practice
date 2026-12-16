@@ -111,12 +111,17 @@ function Question({ q, wrong }: { q: SavedQuestion; wrong: boolean }) {
     <article className="sr-panel sr-stack">
       <small>{Math.ceil(q.number / 20)}과목 · {q.number}번</small>
       <h3>{q.prompt}</h3>
+      {q.promptImages?.map((src, i) => (
+        <Figure key={src} src={src} alt={q.number + "번 문제 그림 " + (i + 1)} />
+      ))}
       <div className="modu-choices">
         {q.choices.map((label, i) => {
           const n = i + 1;
           const badge = !reveal ? "" : n === q.answer ? "정답" : n === (pick || q.selected) ? "오답" : "";
           return <button key={n} disabled={reveal} data-result={badge} onClick={() => setPick(n)}>
-            {n}. {label} {badge && <b>{badge}</b>}
+            {n}.
+            {q.choiceImages?.[i]?.map(src => <Figure key={src} src={src} alt="" />)}
+            {label} {badge && <b>{badge}</b>}
           </button>;
         })}
       </div>
@@ -129,4 +134,10 @@ function Question({ q, wrong }: { q: SavedQuestion; wrong: boolean }) {
       </div>}
     </article>
   );
+}
+
+function Figure({ src, alt }: { src: string; alt: string }) {
+  // Keep small diagrams at their original dimensions.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img loading="lazy" src={src} alt={alt} className="modu-figure" />;
 }

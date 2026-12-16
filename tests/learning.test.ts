@@ -13,8 +13,13 @@ test("CBT records survive backup without changing practice results", () => {
     selected: 1, answer: 2, explanation: "해설",
   }));
   const record = { date: "2026-01-01", title: "연습", questions };
+  const images = ["/moducbt/exam-1/diagram.gif"];
+  Object.assign(questions[0], { promptImages: images, choiceImages: [[], images, [], []] });
   const data = { ...empty("hazmat-industrial"), modu: [importRecord(JSON.stringify(record))] };
   assert.deepEqual(parseProgress(JSON.stringify(data), data.exam), data);
+  images[0] = "https://example.org/diagram.gif";
+  assert.throws(() => importRecord(JSON.stringify(record)));
+  images[0] = "/moducbt/exam-1/diagram.gif";
   assert.throws(() => importRecord(JSON.stringify({ ...record, questions: questions.slice(1) })));
   questions[0].selected = 5;
   assert.throws(() => importRecord(JSON.stringify(record)));

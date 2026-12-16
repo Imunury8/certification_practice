@@ -22,6 +22,8 @@ export interface Result {
   memo?: string;
 }
 export interface SavedQuestion {
+  promptImages?: string[];
+  choiceImages?: string[][];
   number: number;
   prompt: string;
   choices: string[];
@@ -54,11 +56,16 @@ function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 function isRecordSet(value: unknown): value is ExamRecord {
+  const images = (paths: unknown) => Array.isArray(paths) && paths.every(path =>
+    typeof path === "string" && /^\/moducbt\/[\w-]+\/[\w-]+\.(gif|png|webp|jpg)$/i.test(path));
   const text = (v: unknown) => typeof v === "string" && !!v.trim();
   const option = (v: unknown) => count(v) && v >= 1 && v <= 4;
   return object(value) && typeof value.date === "string" && isValidDateKey(value.date) &&
     text(value.title) && Array.isArray(value.questions) && value.questions.length === 60 &&
     value.questions.every((q, i) => object(q) && q.number === i + 1 &&
+      (q.promptImages === undefined || images(q.promptImages)) &&
+      (q.choiceImages === undefined || (Array.isArray(q.choiceImages) &&
+        q.choiceImages.length === 4 && q.choiceImages.every(images))) &&
       text(q.prompt) && text(q.explanation) && (q.tip === undefined || text(q.tip)) &&
       Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every(text) &&
       option(q.selected) && option(q.answer));

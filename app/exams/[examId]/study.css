@@ -412,6 +412,16 @@
   display: grid;
   gap: 8px;
 }
+.modu-figure {
+  align-self: center;
+  background: white;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 6px;
+}
+.modu-choices .modu-figure {
+  max-width: 38%;
+}
 .study-room .modu-choices button:not(.theme-toggle-btn) {
   text-align: left;
   justify-content: flex-start;
