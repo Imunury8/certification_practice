@@ -735,4 +735,47 @@
   }
 }
 
+.sr-content:has(.sr-lesson-tools),
+.sr-stack:has(> .sr-lesson-tools) {
+  gap: 10px;
+}
+.sr-lesson-tools,
+.sr-lesson-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sr-lesson-tools {
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sr-lesson-topic {
+  flex: 1 1 180px;
+  word-break: keep-all;
+}
+.sr-lesson-controls,
+.sr-lesson-controls .sr-between {
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.study-room .sr-lesson-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+}
+@media (max-width: 1000px) {
+  .sr-lesson-tools .sr-statuses {
+    order: 1;
+    width: 100%;
+  }
+  .sr-lesson-controls {
+    margin-left: auto;
+  }
+  .sr-lesson-topic {
+    flex-basis: 100px;
+    font-size: 13px;
+  }
+}
+
 .study-room .sr-between a[aria-label] { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }

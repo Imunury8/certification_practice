@@ -396,26 +396,28 @@ function Lesson({
   );
   return (
     <section className="sr-stack">
-      {navigation}
-      <div className="sr-between">
-        <Link href={href("learn", lesson.topicId)}>← {lesson.topicName}</Link>
-        <button aria-label="즐겨찾기" title="즐겨찾기" aria-pressed={!!note.star} onClick={() => update({ star: !note.star })}>
-          <Bookmark size={17} fill={note.star ? "currentColor" : "none"} />
-        </button>
-      </div>
-      <div className="sr-actions sr-statuses">
-        {statuses.map((status) => (
-          <button
-            key={status}
-            aria-pressed={(note.status ?? statuses[0]) === status}
-            onClick={() =>
-              update({ status, studied: status === "미학습" ? undefined : Date.now(), due: undefined })
-            }
-          >
-            {note.status === status && <Check size={15} />}
-            {status}
+      <div className="sr-lesson-tools">
+        <Link className="sr-lesson-topic" href={href("learn", lesson.topicId)}>← {lesson.topicName}</Link>
+        <div className="sr-actions sr-statuses">
+          {statuses.map((status) => (
+            <button
+              key={status}
+              aria-pressed={(note.status ?? statuses[0]) === status}
+              onClick={() =>
+                update({ status, studied: status === "미학습" ? undefined : Date.now(), due: undefined })
+              }
+            >
+              {note.status === status && <Check size={15} />}
+              {status}
+            </button>
+          ))}
+        </div>
+        <div className="sr-lesson-controls">
+          <button aria-label="즐겨찾기" title="즐겨찾기" aria-pressed={!!note.star} onClick={() => update({ star: !note.star })}>
+            <Bookmark size={17} fill={note.star ? "currentColor" : "none"} />
           </button>
-        ))}
+          {navigation}
+        </div>
       </div>
       <ConceptCard visualLesson item={lesson} anchor="lesson" showDiagramFirst={false} />
       {navigation}
