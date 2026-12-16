@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { notebookPapers, paperChoice, paperLabel, paperMistake, paperQuestionKey, paperTitle } from "../lib/examNotebook";
+import { HAZMAT_PAPER_BANKS, notebookPapers, paperChoice, paperLabel, paperMistake, paperQuestionKey, paperTitle } from "../lib/examNotebook";
 import { empty, grade, parseProgress } from "../lib/learning";
 
 test("round names use the same year and round format without rewriting saved titles", () => {
@@ -14,13 +14,13 @@ test("round names use the same year and round format without rewriting saved tit
   assert.equal(paperTitle("  직접 작성한 모의고사  "), "직접 작성한 모의고사");
 });
 
-test("a new browser can practice all 60 local questions without an imported attempt", () => {
+test("a new browser can practice every local paper without an imported attempt", () => {
   const papers = notebookPapers(empty("hazmat-industrial"));
-  assert.equal(papers.length, 1);
+  assert.equal(papers.length, HAZMAT_PAPER_BANKS.length);
   assert.equal(papers[0].title, "2026년 1회차");
   assert.equal(papers[0].date, undefined);
   assert.equal(papers[0].questions.length, 60);
-  for (const q of papers[0].questions) {
+  for (const q of papers.flatMap(paper => paper.questions)) {
     assert.equal(paperChoice(q), 0);
     assert.equal(paperMistake(q), false);
   }
@@ -34,7 +34,8 @@ test("existing attempts take precedence over the matching local bank and stay in
   data.modu = [{ date: "2026-01-01", title: "위험물산업기사 필기 · 2026년 1회차", questions }];
   const before = JSON.stringify(data);
   const papers = notebookPapers(data);
-  assert.equal(papers.length, 1);
+  assert.equal(papers.length, HAZMAT_PAPER_BANKS.length);
+  assert.equal(papers.filter(paper => paperTitle(paper.title) === "2026년 1회차").length, 1);
   assert.equal(papers[0].date, "2026-01-01");
   assert.equal(papers[0].questions.filter(q => paperMistake(q)).length, 15);
   assert.equal(JSON.stringify(data), before);

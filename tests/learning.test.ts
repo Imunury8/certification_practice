@@ -17,6 +17,11 @@ test("CBT records survive backup without changing practice results", () => {
   Object.assign(questions[0], { promptImages: images, choiceImages: [[], images, [], []] });
   const data = { ...empty("hazmat-industrial"), modu: [importRecord(JSON.stringify(record))] };
   assert.deepEqual(parseProgress(JSON.stringify(data), data.exam), data);
+  questions[0].selected = 0;
+  assert.equal(importRecord(JSON.stringify(record)).questions[0].selected, 0);
+  const unanswered = { ...data, modu: [importRecord(JSON.stringify(record))] };
+  assert.equal(parseProgress(JSON.stringify(unanswered), data.exam).modu![0].questions[0].selected, 0);
+  questions[0].selected = 1;
   images[0] = "https://example.org/diagram.gif";
   assert.throws(() => importRecord(JSON.stringify(record)));
   images[0] = "/moducbt/exam-1/diagram.gif";

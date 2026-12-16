@@ -28,6 +28,7 @@ export interface SavedQuestion {
   number: number;
   prompt: string;
   choices: string[];
+  // Zero preserves an unanswered question from an imported attempt.
   selected: number;
   answer: number;
   explanation: string;
@@ -69,7 +70,7 @@ function isRecordSet(value: unknown): value is ExamRecord {
         q.choiceImages.length === 4 && q.choiceImages.every(images))) &&
       text(q.prompt) && text(q.explanation) && (q.tip === undefined || text(q.tip)) &&
       Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every(text) &&
-      option(q.selected) && option(q.answer));
+      (q.selected === 0 || option(q.selected)) && option(q.answer));
 }
 export function importRecord(raw: string): ExamRecord {
   const record: unknown = JSON.parse(raw);

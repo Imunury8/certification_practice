@@ -21,3 +21,4 @@ require("./programmingQuestions.test.ts");
 require("./appliedQuestions.test.ts");
 require("./modu2026Record.test.ts");
 require("./examNotebook.test.ts");
+require("./historicalPapers.test.ts");

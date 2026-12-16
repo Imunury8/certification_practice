@@ -1,5 +1,16 @@
 import hazmat2026 from "../data/moducbt/hazmat-2026-1.json";
+import hazmat2024Round3 from "../data/moducbt/hazmat-2024-3.json";
+import hazmat2024Round2 from "../data/moducbt/hazmat-2024-2.json";
+import hazmat2024Round1 from "../data/moducbt/hazmat-2024-1.json";
+import hazmat2023Round4 from "../data/moducbt/hazmat-2023-4.json";
+import hazmat2023Round2 from "../data/moducbt/hazmat-2023-2.json";
+import hazmat2023Round1 from "../data/moducbt/hazmat-2023-1.json";
 import type { Progress, Result, SavedQuestion } from "./learning";
+
+export const HAZMAT_PAPER_BANKS = [
+  hazmat2026, hazmat2024Round3, hazmat2024Round2, hazmat2024Round1,
+  hazmat2023Round4, hazmat2023Round2, hazmat2023Round1,
+];
 
 export interface NotebookPaper {
   id: string;
@@ -26,12 +37,13 @@ export function notebookPapers(data: Progress): NotebookPaper[] {
   }));
   if (data.exam !== "hazmat-industrial") return saved;
   // Older imported attempts remain readable; a fresh browser can use the local bank immediately.
-  const paper: NotebookPaper = {
-    id: "hazmat-industrial:2026:1",
-    title: paperTitle(hazmat2026.title),
-    questions: hazmat2026.questions,
-  };
-  return saved.some(record => paperTitle(record.title) === paper.title) ? saved : [...saved, paper];
+  const imported = new Set(saved.map(record => paperTitle(record.title)));
+  const papers: NotebookPaper[] = HAZMAT_PAPER_BANKS.map(bank => ({
+    id: `hazmat-industrial:${bank.year}:${bank.round}`,
+    title: paperTitle(bank.title),
+    questions: bank.questions,
+  }));
+  return [...saved, ...papers.filter(paper => !imported.has(paper.title))];
 }
 
 export function paperQuestionKey(paper: NotebookPaper, number: number): string {
