@@ -17,6 +17,7 @@ export interface Note {
 export interface Result {
   total: number;
   misses: number;
+  answeredAt?: number;
   wrongAt?: number;
   selected?: string;
   reviewed?: boolean;
@@ -115,7 +116,7 @@ export function parseProgress(raw: string, exam: ExamId): Progress {
         count(r.total) &&
         count(r.misses) &&
         r.total >= r.misses &&
-        validFields(r, ["wrongAt"], ["reviewed"]) &&
+        validFields(r, ["answeredAt", "wrongAt"], ["reviewed"]) &&
         (!r.misses || (count(r.wrongAt) && typeof r.selected === "string")),
     )
   ) {
@@ -169,6 +170,7 @@ export function grade(
   return {
     ...previous,
     total: (previous?.total ?? 0) + 1,
+    answeredAt: now,
     misses: (previous?.misses ?? 0) + Number(!correct),
     reviewed: correct,
     ...(!correct && { wrongAt: now, selected }),

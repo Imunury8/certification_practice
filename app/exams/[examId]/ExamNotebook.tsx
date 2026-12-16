@@ -2,17 +2,17 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { importRecord, recordAnswer, recordQuestionCount, save, type Progress, type Result } from "@/lib/learning";
-import { notebookPapers, notebookSubjects, paperChoice, paperLabel, paperMistake, paperQuestionKey, type NotebookPaper } from "@/lib/examNotebook";
+import { recentPapers, notebookSubjects, paperChoice, paperLabel, paperMistake, paperQuestionKey, type NotebookPaper } from "@/lib/examNotebook";
 import type { Route } from "./StudyRoom";
 
 export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: string; href: Route }) {
   const subjects = notebookSubjects(data.exam);
   const questionCount = recordQuestionCount(data.exam);
-  const [index, setIndex] = useState(0);
+  const [paperId, setPaperId] = useState<string>();
   const [subject, setSubject] = useState(0);
   const [error, setError] = useState("");
-  const records = notebookPapers(data);
-  const record = records[index] ?? records[0];
+  const records = recentPapers(data);
+  const record = records.find(r => r.id === paperId) ?? records[0];
   const wrong = mode === "papers" || mode === "modu";
   const all = mode === "all";
   const questions = record?.questions ?? [];
@@ -24,12 +24,13 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
       const incoming = importRecord(raw, questionCount);
       const existing = (data.modu ?? []).findIndex(r => r.date === incoming.date && r.title === incoming.title);
       if (existing >= 0) {
-        setIndex(existing);
+        setPaperId(JSON.stringify(["record", data.exam, incoming.date, incoming.title]));
+        setSubject(0);
         setError("같은 날짜와 이름으로 저장된 기록을 열었습니다.");
         return;
       }
       save(data.exam, current => ({ ...current, modu: [incoming, ...(current.modu ?? [])] }));
-      setIndex(0);
+      setPaperId(JSON.stringify(["record", data.exam, incoming.date, incoming.title]));
       setSubject(0);
       setError("");
     } catch {
@@ -71,12 +72,12 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
             {data.exam === "industrial-safety" && <p>모두CBT 복원·재구성 문제 · 원본 정답 및 해설 기준</p>}
             {record.dateKind === "captured" && <p>가져온 답안 · 불러온 날짜 기준</p>}
             <div className="sr-between">
-              <select aria-label="시험 회차" value={records.indexOf(record)} onChange={e => {
-                setIndex(Number(e.target.value));
+              <select aria-label="시험 회차" value={record.id} onChange={e => {
+                setPaperId(e.target.value);
                 setSubject(0);
                 setError("");
               }}>
-                {records.map((r, i) => <option value={i} key={r.id}>{paperLabel(r)}</option>)}
+                {records.map(r => <option value={r.id} key={r.id}>{paperLabel(r)}</option>)}
               </select>
               <strong>정답 {correct} · 오답 {mistakes.length} · 미응시 {questions.length - correct - mistakes.length}</strong>
               {record.date && <button onClick={() => {
@@ -96,7 +97,7 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
                 </button>
               ))}
             </div>
-            <small>마지막 답안 기준 채점 · 정답 시 오답 목록에서 제외</small>
+            <small>최근 풀이순 · 문제 순서는 회차나 과목을 다시 열 때 갱신됩니다. 정답을 맞히면 오답 목록에서 제외됩니다.</small>
           </section>
           <PaperReader key={JSON.stringify([mode, record.id, subject])} data={data} record={record}
             wrong={wrong} list={list.filter(q => !subject || Math.ceil(q.number / 20) === subject)} />
@@ -109,14 +110,18 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
 function PaperReader({ data, record, list, wrong }: {
   data: Progress; record: NotebookPaper; list: NotebookPaper["questions"]; wrong: boolean;
 }) {
-  const [number, setNumber] = useState(list[0]?.number);
+  // Keep navigation stable while answers update timestamps and remove corrected mistakes.
+  const [order] = useState(() => new Map(record.questions.map((item, i) => [item.number, i])));
+  const rank = (item: NotebookPaper["questions"][number]) => order.get(item.number) ?? Infinity;
+  const ordered = [...list].sort((a, b) => rank(a) - rank(b));
+  const [number, setNumber] = useState(ordered[0]?.number);
   const reader = useRef<HTMLDivElement>(null);
   // Keep the explanation on screen even after a correct answer removes this question.
-  const q = record.questions.find(item => item.number === number) ?? list[0];
+  const q = record.questions.find(item => item.number === number) ?? ordered[0];
   if (!q) return <p className="sr-panel">오답이 없습니다.</p>;
-  const position = list.findIndex(item => item.number === q.number);
-  const previous = list.findLast(item => item.number < q.number);
-  const next = list.find(item => item.number > q.number);
+  const position = ordered.findIndex(item => item.number === q.number);
+  const previous = ordered.findLast(item => rank(item) < rank(q));
+  const next = ordered.find(item => rank(item) > rank(q));
   const key = paperQuestionKey(record, q.number);
   const result = data.results[key];
   function go(to: number) {
@@ -131,8 +136,8 @@ function PaperReader({ data, record, list, wrong }: {
       <button aria-label="이전 문제" title="이전 문제" disabled={!previous} onClick={() => previous && go(previous.number)}><ArrowLeft size={18} /></button>
       <span>{position >= 0 ? `${position + 1} / ${list.length}` : `남은 오답 ${list.length}개`}</span>
       {next ? <button aria-label="다음 문제" title="다음 문제" onClick={() => go(next.number)}><ArrowRight size={18} /></button>
-        : list.length > 0 && list[0].number !== q.number
-          ? <button onClick={() => go(list[0].number)}>처음으로</button>
+        : ordered.length > 0 && ordered[0].number !== q.number
+          ? <button onClick={() => go(ordered[0].number)}>처음으로</button>
           : <span>{wrong && !list.length ? "복습 완료" : "마지막 문제"}</span>}
     </div>
   );
@@ -143,7 +148,7 @@ function PaperReader({ data, record, list, wrong }: {
       {list.length > 0 && <select aria-label="문제 번호로 이동" value={position < 0 ? "" : q.number}
         onChange={e => go(Number(e.target.value))}>
         {position < 0 && <option disabled value="">남은 오답 선택</option>}
-        {list.map(item => {
+        {ordered.map(item => {
           const choice = paperChoice(item, data.results[paperQuestionKey(record, item.number)]);
           return <option key={item.number} value={item.number}>
             {item.number}번 · {!choice ? "미응시" : choice === item.answer ? "정답" : "오답"}

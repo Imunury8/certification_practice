@@ -68,6 +68,22 @@ export function paperQuestionKey(paper: NotebookPaper, number: number): string {
   return JSON.stringify(["exam-paper", paper.id, number]);
 }
 
+export function recentPapers(data: Progress): NotebookPaper[] {
+  const ranked = notebookPapers(data).map(paper => {
+    let latest = 0;
+    const entries = paper.questions.map(question => {
+      const result = data.results[paperQuestionKey(paper, question.number)];
+      const time = result?.answeredAt ?? result?.wrongAt ?? 0;
+      latest = Math.max(latest, time);
+      return { question, time, answered: Boolean(paperChoice(question, result)) };
+    });
+    entries.sort((a, b) => b.time - a.time || Number(b.answered) - Number(a.answered)
+      || a.question.number - b.question.number);
+    return { latest, paper: { ...paper, questions: entries.map(entry => entry.question) } };
+  });
+  return ranked.sort((a, b) => b.latest - a.latest).map(entry => entry.paper);
+}
+
 export function paperChoice(question: NotebookPaper["questions"][number], result?: Result): number {
   if (!result?.total) return question.selected ?? 0;
   if (result.reviewed) return question.answer;

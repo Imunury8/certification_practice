@@ -76,6 +76,7 @@ test("retries preserve previous errors and count correct attempts in the right s
     total: 2,
     selected: "대류",
     wrongAt: 123,
+    answeredAt: 456,
     reviewed: true,
     memo: "메모",
   });

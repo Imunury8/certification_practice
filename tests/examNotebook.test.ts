@@ -2,6 +2,20 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { HAZMAT_PAPER_BANKS, notebookPapers, paperChoice, paperLabel, paperMistake, paperQuestionKey, paperTitle } from "../lib/examNotebook";
 import { empty, grade, parseProgress } from "../lib/learning";
+import { recentPapers } from "../lib/examNotebook";
+
+test("recent answers rank papers and questions while preserving old results and bank order", () => {
+  const data = empty("hazmat-industrial");
+  const [first, second] = notebookPapers(data);
+  data.results[paperQuestionKey(first, 1)] = grade(undefined, "1", false, 20);
+  data.results[paperQuestionKey(second, 9)] = { total: 1, misses: 1, wrongAt: 10, selected: "2" };
+  data.results[paperQuestionKey(second, 7)] = { total: 1, misses: 0, reviewed: true };
+  data.results[paperQuestionKey(second, 31)] = grade(undefined, "1", true, 30);
+  const [recent] = recentPapers(parseProgress(JSON.stringify(data), data.exam));
+  assert.equal(recent.id, second.id);
+  assert.deepEqual(recent.questions.slice(0, 5).map(q => q.number), [31, 9, 7, 1, 2]);
+  assert.equal(second.questions[0].number, 1);
+});
 
 test("round names use the same year and round format without rewriting saved titles", () => {
   const record = { date: "2026-01-01", title: "위험물산업기사 필기 · 2026년 1회차" };
