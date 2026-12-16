@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   BookOpen,
   CalendarDays,
-  ChartColumn,
   Layers,
   Menu,
   LayoutDashboard,
@@ -29,7 +28,6 @@ export const menu = [
   ["questions", "문제 풀이", ListChecks],
   ["wrong", "오답 노트", NotebookPen],
   ["stars", "즐겨찾기", Star],
-  ["stats", "학습 통계", ChartColumn],
   ["settings", "설정", Settings],
 ] as const;
 

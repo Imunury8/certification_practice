@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, CalendarDays, FileQuestion } from "lucide-react";
 import { AppHeader } from "@/app/components/AppHeader";
 import { EXAMS } from "@/lib/exams";
 import { TOPICS_BY_EXAM } from "@/lib/questionBank";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { ExamId } from "@/lib/types";
 
 interface ExamPageProps {
@@ -23,6 +23,7 @@ export default async function ExamPage({ params, searchParams }: ExamPageProps) 
 
   if (enabled(exam.id)) {
     const { view, id } = await searchParams;
+    if (view === "stats") redirect("/exams/" + exam.id);
     return <StudyRoom key={exam.id} exam={exam} view={view ?? "home"} id={id} />;
   }
 

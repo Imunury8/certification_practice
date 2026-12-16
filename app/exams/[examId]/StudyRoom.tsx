@@ -164,7 +164,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
             </>
           ) : (
             <>
-              {((active[0] === "home" && view !== "practice") || view === "stats") && (
+              {active[0] === "home" && view !== "practice" && (
                 <>
                   <section className="sr-hero">
                     <div>
@@ -201,9 +201,9 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                   <div className="sr-metrics">
                     {[
                       ["오늘 학습", today + "개", "learn"],
-                      ["누적 학습", studied.length + "개", "stats"],
+                      ["누적 학습", studied.length + "개", "learn"],
                       ["문제 풀이", summary.attempts + "회", "questions"],
-                      ["정답률", summary.accuracy === null ? "—" : summary.accuracy + "%", "stats"],
+                      ["정답률", summary.accuracy === null ? "—" : summary.accuracy + "%", "wrong"],
                       ["복습 필요", due.length + "개", "review"],
                     ].map(([name, value, key]) => (
                       <Link
@@ -230,12 +230,6 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                           <div>
                             <strong>{s.name}</strong>
                             {s.lessons.length > 0 && <progress value={s.done} max={s.lessons.length} />}
-                            {view === "stats" && (
-                              <small>
-                                풀이 {s.attempts}회 · 오답 {s.misses}회 · 정답률{" "}
-                                {s.accuracy === null ? "—" : s.accuracy + "%"}
-                              </small>
-                            )}
                           </div>
                           <span>
                             {s.lessons.length ? s.done + " / " + s.lessons.length : "시험 범위"}
@@ -265,7 +259,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                       <section className="sr-panel">
                         <h2>최근 학습</h2>
                         {studied.length ? (
-                          studied.slice(0, view === "stats" ? undefined : 3).map(row)
+                          studied.slice(0, 3).map(row)
                         ) : (
                           <p>개념의 학습 상태를 표시하면 여기에 기록됩니다.</p>
                         )}
