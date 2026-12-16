@@ -53,31 +53,13 @@
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 18px;
-    gap: 12px;
+    padding: 14px 18px;
+    gap: 8px;
     display: flex;
     flex-direction: column;
   }
   & .catalog-grid > a:hover {
     border-color: #ef784b;
-  }
-  & .catalog-grid header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  & .catalog-grid header svg:first-child {
-    width: 44px;
-    height: 44px;
-    padding: 10px;
-    border-radius: 12px;
-    background: #fff1e9;
-    color: #bd411a;
-    flex: none;
-  }
-  & .catalog-grid header svg:last-child {
-    margin-left: auto;
-    flex: none;
   }
   & .catalog-grid a > div {
     margin-top: auto;
@@ -105,7 +87,6 @@
   .catalog h1 { font-size: clamp(17px, 5vw, 21px); }
   .catalog h2 { font-size: 18px; }
   .catalog .catalog-intro { padding: 16px; gap: 12px; }
-  .catalog .catalog-grid > a header { gap: 8px; }
   .catalog .catalog-grid > a h3 { font-size: 15px; }
 }
 @media (max-width: 740px) {
