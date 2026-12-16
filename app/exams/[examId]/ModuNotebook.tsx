@@ -119,9 +119,9 @@ function Question({ q, wrong }: { q: SavedQuestion; wrong: boolean }) {
           const n = i + 1;
           const badge = !reveal ? "" : n === q.answer ? "정답" : n === (pick || q.selected) ? "오답" : "";
           return <button key={n} disabled={reveal} data-result={badge} onClick={() => setPick(n)}>
-            {n}.
+            <span>{n}.</span>
             {q.choiceImages?.[i]?.map(src => <Figure key={src} src={src} alt="" />)}
-            {label} {badge && <b>{badge}</b>}
+            <span>{label}</span> {badge && <b>{badge}</b>}
           </button>;
         })}
       </div>
