@@ -278,6 +278,7 @@ export default function ConceptsPage() {
                         {group.items.map((item) => (
                           <ConceptCard
                             key={item.term}
+                            visualLesson={enabled(examId)}
                             studyHref={enabled(examId) ? `/exams/${examId}?view=learn&id=${encodeURIComponent(getConceptId(examId, section.topicId, item.term))}` : undefined}
                             item={item}
                             anchor={getConceptAnchor(section.topicId, item.term)}

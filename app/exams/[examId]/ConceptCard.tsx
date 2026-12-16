@@ -1,3 +1,5 @@
+import { lessonVisuals } from "@/lib/lessonVisuals";
+import { LessonVisual } from "./LessonVisual";
 import Link from "next/link";
 import { Lightbulb } from "lucide-react";
 import type { ConceptItem } from "@/lib/concepts";
@@ -46,7 +48,8 @@ function DetailItem({ detail }: { detail: string }) {
   );
 }
 
-export function ConceptCard({ item, anchor, showDiagramFirst, studyHref }: {
+export function ConceptCard({ item, anchor, showDiagramFirst, studyHref, visualLesson = false }: {
+  visualLesson?: boolean;
   studyHref?: string;
   item: ConceptItem;
   anchor: string;
@@ -67,12 +70,13 @@ export function ConceptCard({ item, anchor, showDiagramFirst, studyHref }: {
       )}
     </figure>
   );
-  const illustration = item.imageUrl && renderIllustration(item.imageUrl, item.imageAlt ?? title, `${title} 도식`);
+  const illustration = !visualLesson && item.imageUrl && renderIllustration(item.imageUrl, item.imageAlt ?? title, `${title} 도식`);
 
   return (
     <div className="concept-card" id={anchor}>
       <div className="card-head"><h4>{title}</h4></div>
       <p className="concept-summary">{item.summary}</p>
+      {visualLesson && <LessonVisual title={title} url={item.imageUrl} alt={item.imageAlt} visual={lessonVisuals[item.term]} />}
       {showDiagramFirst && illustration}
       {item.details.length > 0 && (
         <ul className="concept-detail-list">

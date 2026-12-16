@@ -163,3 +163,8 @@
   .sessionActions { flex-wrap: wrap; gap: 14px; }
   .count { font-size: 10px; }
 }
+
+@container (max-width:890px) {
+  .workspace {grid-template-columns:minmax(0,1fr)}
+  .sideColumn {position:static}
+}

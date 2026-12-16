@@ -5,7 +5,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import { getConceptAnchor } from "@/lib/studyPlanner";
 import { recordAnswer } from "@/lib/learning";
-import { AppHeader } from "@/app/components/AppHeader";
+import { StudyFrame } from "@/app/components/StudyFrame";
 import { HazmatCbt } from "./HazmatCbt";
 import { TOPICS_BY_EXAM } from "@/lib/questionBank";
 import { generateQuestions, getAvailableQuestionCount, isQuestionAnswerCorrect } from "@/lib/questionGenerator";
@@ -31,12 +31,12 @@ export default function QuestionsPage() {
   const examId = (params?.examId as ExamId) || "infosec-practical";
 
   return (
-    <main className="page">
-      <AppHeader examId={examId} />
+    <StudyFrame standalone examId={examId} view="questions">
       <div className="shell">
+        {examId === "fire-manager" && <PastPapers />}
         {examId === "hazmat-industrial" ? <HazmatQuestions /> : <TopicQuestions examId={examId} />}
       </div>
-    </main>
+    </StudyFrame>
   );
 }
 
@@ -367,4 +367,24 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
         </section>
     </>
   );
+}
+
+const papers = [
+  [2026,5262732,5264525],
+  [2025,5234124,5236124],
+  [2024,5213280,5213390],
+  [2023,5211910,5211935],
+] as const;
+
+function PastPapers(){
+  const url=(article:number,answer=false)=>"https://www.q-net.or.kr/cst003.do?artlSeq="+article+"&boardId=Q004&gId=34&gSite=L&id=cst00302&menuType="+(answer?"cst00310":"cst00309");
+  return <details className="sr-papers">
+    <summary>큐넷 공식 기출 · 2023~2026년 1차 문제지와 최종정답</summary>
+    <p>한국산업인력공단 제공 · 2027년 과목 개편 전 시험입니다. 법령과 기준은 응시 연도에 맞춰 확인하세요.</p>
+    {papers.map(([year,paper,answer])=><div key={year}>
+      <strong>{year}년 제{year-2000}회</strong>
+      <a href={url(paper)} target="_blank" rel="noreferrer">문제지 ↗</a>
+      <a href={url(answer,true)} target="_blank" rel="noreferrer">최종정답 ↗</a>
+    </div>)}
+  </details>
 }

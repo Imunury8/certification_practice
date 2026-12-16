@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">예측 오차와 RMSE</title>
+  <desc id="desc">관측값과 예측값의 차이가 3과 −4인 두 관측치에서 RMSE는 약 3.54이다.</desc>
+  <rect width="800" height="300" fill="#f2f7fd"/>
+  <g font-family="Arial,Malgun Gothic,sans-serif" fill="#16375a" font-size="18">
+    <path d="M62 30V242H385" stroke="#16375a" stroke-width="3" fill="none"/>
+    <path d="M78 216L368 42" stroke="#087f88" stroke-width="4"/>
+    <path d="M138 180V120M298 84V164" stroke="#d84d23" stroke-dasharray="6 3" stroke-width="4"/>
+    <g fill="#2265bd"><circle cx="138" cy="120" r="8"/><circle cx="298" cy="164" r="8"/></g>
+    <g fill="#087f88"><circle cx="138" cy="180" r="6"/><circle cx="298" cy="84" r="6"/></g>
+    <g fill="#b33a17" font-weight="bold"><text x="93" y="155">+3</text><text x="313" y="140">−4</text></g>
+    <text x="36" y="42">y</text><text x="377" y="267">x</text>
+    <circle cx="92" cy="273" r="6" fill="#2265bd"/><text x="107" y="280">실제값</text>
+    <path d="M197 273h30" stroke="#087f88" stroke-width="4"/><text x="237" y="280">예측선</text>
+    <rect x="418" y="28" width="354" height="244" rx="18" fill="white"/>
+    <g transform="translate(444 72)">
+      <text font-size="23" font-weight="bold">잔차 = 실제값 − 예측값</text>
+      <text y="46">오차 제곱</text><text x="125" y="46">3² = 9, (−4)² = 16</text>
+      <text y="89">평균 제곱</text><text x="125" y="89">(9 + 16) ÷ 2 = 12.5</text>
+      <path d="M0 115H300" stroke="#d7e4f2"/>
+      <text y="157" fill="#087f88" font-size="23" font-weight="bold">RMSE = √12.5 ≈ 3.54</text>
+    </g>
+  </g>
+</svg>

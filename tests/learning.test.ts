@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { lessonVisuals } from "../lib/lessonVisuals";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { course, stats } from "../lib/course";
@@ -74,4 +76,21 @@ test("calculator converts mL and checks units, zero denominators and integer cou
   assert.equal(calculate(precision, "1.5", "2"), null);
   assert.equal(calculate(formulas("fire-manager")[0], "0.02", "3"), 0.06);
   assert.equal(calculate(formulas("industrial-safety")[0], "12", "6"), 2);
+});
+
+test("each study room lesson has a local illustration or a labelled diagram", () => {
+  const used = new Set<string>();
+  for (const exam of EXAMS.filter(e => enabled(e.id))) {
+    for (const lesson of course(exam.id).lessons) {
+      if (lesson.imageUrl) {
+        assert.ok(existsSync("public" + lesson.imageUrl), lesson.term);
+        assert.ok(lesson.imageAlt, lesson.term);
+      } else {
+        const visual = lessonVisuals[lesson.term];
+        assert.ok(visual && visual.every(value => value.trim()), lesson.term);
+        used.add(lesson.term);
+      }
+    }
+  }
+  assert.deepEqual([...used].sort(), Object.keys(lessonVisuals).sort());
 });

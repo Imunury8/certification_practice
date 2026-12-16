@@ -1,4 +1,4 @@
-.study-room {
+.sr-wrapper {
   --accent: #c84219;
   --navy: #162e50;
   --subtle: color-mix(in srgb, var(--accent) 9%, var(--panel));
@@ -18,6 +18,8 @@
   & .brand-mark {
     background: var(--navy);
   }
+}
+.study-room {
   & a {
     text-decoration: none;
     color: inherit;
@@ -140,11 +142,11 @@
     min-width: 0;
   }
 }
-.dark .study-room {
+.dark .sr-wrapper {
   --accent: #ff9a70;
   --muted: #acbcd1;
 }
-.study-room button.sr-toggle {
+.sr-wrapper button.sr-toggle {
   display: none;
 }
 .sr-frame {
@@ -432,15 +434,15 @@
   .sr-side .sr-back {
     display: none;
   }
-  .study-room .topbar-inner {
+  .sr-wrapper .topbar-inner {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
   }
-  .study-room .topbar-actions {
+  .sr-wrapper .topbar-actions {
     width: auto;
   }
-  .study-room button.sr-toggle {
+  .sr-wrapper button.sr-toggle {
     display: flex;
     margin: 0 12px;
     padding: 10px 4px;
@@ -485,7 +487,7 @@
   }
 }
 @media (max-width: 560px) {
-  .study-room .brand {
+  .sr-wrapper .brand {
     font-size: 15px;
   }
   .study-room h1 {
@@ -555,4 +557,66 @@
 .study-room .sr-sources summary {
   padding: 4px 0;
   width: fit-content;
+}
+
+.sr-side a {
+  text-decoration: none;
+}
+.sr-side small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sr-side button.sr-toggle {
+  background: transparent;
+  color: var(--text);
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.sr-frame > .shell {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  container-type: inline-size;
+}
+.sr-frame > .shell .intro h1 {
+  font-size: 28px;
+}
+.sr-papers {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.sr-papers summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.sr-papers p {
+  color: var(--muted);
+}
+.sr-papers div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.sr-papers strong {
+  margin-right: auto;
+}
+.sr-papers a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+@container (max-width:860px) {
+  .sr-frame .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sr-frame .controls {
+    position: static;
+  }
 }

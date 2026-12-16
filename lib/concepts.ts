@@ -46,6 +46,7 @@ const item = (
   examTip: string,
   imageUrl?: string,
   title?: string,
+  imageAlt?: string,
 ): ConceptItem => ({
   term,
   title,
@@ -53,6 +54,7 @@ const item = (
   details,
   examTip,
   imageUrl,
+  imageAlt,
 });
 
 export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
@@ -696,7 +698,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "이상값 탐지: IQR (사분위범위 = Q3 - Q1) 이용 시 [Q1 - 1.5*IQR, Q3 + 1.5*IQR] 범위를 벗어나면 이상값 간주."
           ],
           "오른꼬리 분포는 최빈값 < 중앙값 < 평균 (왜도 > 0), 왼꼬리 분포는 평균 < 중앙값 < 최빈값 (왜도 < 0) 대소 관계를 가집니다.",
-          "/images/skewness.svg"
+          "/images/skewness.svg", undefined, "왼쪽과 오른쪽으로 꼬리가 늘어진 분포를 대칭 분포와 비교합니다."
         ),
         item(
           "표준점수 및 데이터 스케일링 (Z-Score vs T-Score)",
@@ -709,7 +711,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "변수 변환 & 불균형: 로그/제곱근/Box-Cox 변환(정규성 확보) 및 SMOTE(오버샘플링 기반 클래스 불균형 보정)."
           ],
           "Z-점수는 평균 0, 표준편차 1이며, T-점수는 T = 10*Z + 50 공식으로 평균 50, 표준편차 10으로 변환한 표준점수입니다.",
-          "/images/standard_scores.svg"
+          "/images/standard_scores.svg", undefined, "같은 상대 위치를 표준점수와 T점수의 서로 다른 눈금으로 표시합니다."
         ),
         item(
           "분석 기법별 데이터 유형 매핑 (필수 암기)",
@@ -743,7 +745,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "카이제곱 검정 (χ²-test): 범주형 변수의 관측 빈도와 기대 빈도 차이를 바탕으로 독립성, 적합도, 동질성을 검정하는 χ²-분포 기반 검정."
           ],
           "두 집단 이상의 분산 비율 비교, ANOVA 평균 비교, 회귀모형 전체 유의성 검정에 사용하는 검정은 F-검정입니다.",
-          "/images/hypothesis_testing_methods.svg"
+          "/images/hypothesis_testing_methods.svg", undefined, "검정의 목적과 자료 조건에 따라 통계 검정법을 비교합니다."
         ),
         item(
           "상관분석 및 PCA 주성분분석",
@@ -783,7 +785,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "이분산성 해결 대책 4가지: 1) 종속변수 로그 변환(log Y), 제곱근 변환(√Y), Box-Cox 변환, 2) 가중회귀분석 (WLS, Weighted Least Squares) 적용, 3) 이분산성 강건 표준오차 (Robust Standard Errors / White SE) 사용, 4) t-검정 시 Welch's t-test (equal_var=False) 적용."
           ],
           "독립변수에 따라 잔차 분산이 일정하지 않고 나팔 모양으로 퍼지는 현상은 '이분산성'이며, 로그 변환(log Y)과 가중회귀분석(WLS), White 강건 표준오차로 해결합니다.",
-          "/images/homoscedasticity_diagram.svg"
+          "/images/homoscedasticity_diagram.svg", undefined, "잔차의 산포가 일정한 형태와 점차 넓어지는 형태를 비교합니다."
         ),
         item(
           "규제 회귀 (Ridge vs Lasso vs ElasticNet)",
@@ -806,7 +808,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "해결 & 완화 방안: 1) 상관성이 높은 독립변수 제거 (변수 선택), 2) L2 Ridge 규제 적용, 3) PCA(주성분 분석)를 통한 직교 주성분 차원 축소."
           ],
           "VIF(Variance Inflation Factor)는 1 / (1 - R²) 수식으로 계산하며, 10 이상일 때 다중공선성이 심각한 것으로 판단합니다.",
-          "/images/multicollinearity_vif.svg"
+          "/images/multicollinearity_vif.svg", undefined, "설명변수 사이의 다중공선성과 분산팽창지수의 관계를 나타냅니다."
         ),
         item(
           "로지스틱 회귀 (Logistic Regression)",
@@ -831,7 +833,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "RBF 감마 파라미터 (γ): 개별 데이터 영향 범위. γ가 크면 결정 경계가 복잡/굴곡져 과대적합 위험."
           ],
           "SVM의 학습 목표는 결정 초평면과 지지 벡터(Support Vector) 간의 마진(Margin)을 극대화하는 것입니다.",
-          "/images/svm_diagram.svg"
+          "/images/svm_diagram.svg", undefined, "두 집단을 가르는 결정경계와 그 양쪽의 마진을 표시합니다."
         ),
         item(
           "의사결정나무 알고리즘별 불순도/분할 지표 매핑 (CART, ID3, C4.5, CHAID)",
@@ -844,7 +846,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "앙상블 결합: 랜덤 포레스트(Bagging + 무작위 피처 selection), 부스팅(GBM/XGBoost/LightGBM: 잔차 오차 가중 순차 학습)."
           ],
           "CART는 지니 계수(Gini Index), ID3는 정보 이득(Information Gain), C4.5는 정보 이득비(Gain Ratio)를 분할 기준으로 사용합니다.",
-          "/images/decision_tree_algorithms.svg"
+          "/images/decision_tree_algorithms.svg", undefined, "의사결정나무 알고리즘별 분할 기준을 비교합니다."
         ),
         item(
           "비계층적 군집 분석 및 평가지표 (K-means, DBSCAN, 실루엣 계수)",
@@ -859,7 +861,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "실루엣 계수 (Silhouette Coefficient): -1에서 +1 사이 값으로, 1에 가까울수록 군집화가 매우 잘 되었음을 의미."
           ],
           "DBSCAN의 핵심 파라미터는 반경 eps(ε)와 최소 샘플 수 min_samples(minPts)이며, 이를 기준으로 Core Point, Border Point, Noise Point(이상치)를 구별합니다.",
-          "/images/clustering_analysis.svg"
+          "/images/clustering_analysis.svg", undefined, "점들의 거리와 밀도를 기준으로 군집을 구분합니다."
         ),
         item(
           "계층적 군집분석 및 거리 측정법 (덴드로그램 & 와드 연결법)",
@@ -872,7 +874,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "거리 측정법 (Linkage): 단일(최단거리), 완전(최장거리), 평균(평균거리), 와드(Ward: 오차제곱합 ESS 증가량 최소화, 시험 빈출!)."
           ],
           "계층적 군집분석 결과를 나무 모양으로 표현한 다이어그램은 덴드로그램(Dendrogram)이며, 군집 내 오차제곱합(ESS) 증가량을 최소화하여 결합하는 방식은 와드(Ward) 연결법입니다.",
-          "/images/hierarchical_clustering.svg"
+          "/images/hierarchical_clustering.svg", undefined, "각 관측치가 더 큰 군집으로 병합되는 과정을 덴드로그램으로 나타냅니다."
         ),
         item(
           "연관성 분석 (Apriori 연관 규칙)",
@@ -902,7 +904,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "F1-Score: 정밀도와 재현율의 조화평균 = 2 * (Precision * Recall) / (Precision + Recall)."
           ],
           "False Positive(FP)는 제1종 오류(Type I Error), False Negative(FN)는 제2종 오류(Type II Error)에 해당합니다.",
-          "/images/confusion_matrix.svg"
+          "/images/confusion_matrix.svg", undefined, "실제 분류와 예측 분류를 교차해 참양성, 거짓양성, 참음성, 거짓음성을 구분합니다."
         ),
         item(
           "분류 임계값 (Classification Threshold) 및 트레이드오프",
@@ -915,7 +917,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "ROC 곡선 & PR 곡선: 임계값 변화에 따른 TPR(재현율) vs FPR(1-특이도) 변화를 나타낸 곡선이 ROC, 정밀도 vs 재현율 변화를 나타낸 곡선이 PR 곡선."
           ],
           "임계값을 낮추면 더 많은 데이터가 양성으로 판정되어 재현율(Recall)은 증가하지만, 오진(FP) 증가로 정밀도(Precision)는 감소합니다.",
-          "/images/classification_threshold.svg"
+          "/images/classification_threshold.svg", undefined, "분류 임계값이 달라질 때 예측 결과의 변화를 비교합니다."
         ),
         item(
           "과대적합(Overfitting) vs 과소적합(Underfitting) & 편향-분산 상충",
@@ -928,7 +930,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "편향-분산 상충 (Bias-Variance Trade-off): 총 오차 = Bias² + Variance + Irreducible Error. 모델 복잡도가 증가함에 따라 편향은 줄어드나 분산은 증가하므로 둘 간의 균형점 탐색 필요."
           ],
           "훈련 데이터 성능은 매우 높으나 테스트 데이터 성능이 현저히 떨어지는 현상은 '과대적합(Overfitting)'이며, 해결책으로 규제 적용 및 교차검증을 활용합니다.",
-          "/images/overfitting_underfitting.svg"
+          "/images/overfitting_underfitting.svg", undefined, "모형 복잡도에 따른 과소적합과 과대적합을 비교합니다."
         ),
         item(
           "회귀 모델 오차 진단 & 설명력 평가지표 (RMSE, VIF, Adjusted R²)",
@@ -940,7 +942,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "기타 오차 지표: MAE (이상치 영향에 강인한 절대 오차), MAPE (백분율 오차)."
           ],
           "RMSE는 회귀모형 예측 오차 평가, VIF는 다중공선성 진단(10 이상), Adjusted R²는 무조건적 R² 증가 착시를 보정한 회귀모형 설명력 평가 지표입니다.",
-          "/images/decision_tree_algorithms.svg"
+          "/images/regression_errors.svg", undefined, "두 관측치의 잔차가 3과 −4일 때 평균제곱오차는 12.5이고 RMSE는 약 3.54입니다."
         ),
         item(
           "교차검증 및 모델 개선 (Data Leakage & Concept Drift)",
@@ -2143,7 +2145,7 @@ export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
             "시행규칙 별표 17은 옥내·옥외소화전설비와 스프링클러설비에 비상전원을 요구합니다."
           ],
           "수원량을 계산할 때 분당 방수량에 방수 시간과 산정 개수를 곱하고, L를 m³로 바꿉니다.",
-          "/images/fire_hydrant_specs.svg"
+          "/images/fire_hydrant_specs.svg", undefined, "옥내와 옥외 소화전의 설비 기준과 수원 계산을 비교합니다."
         ),
         {
           term: "소화설비 소요단위 및 간이소화용구 능력단위",

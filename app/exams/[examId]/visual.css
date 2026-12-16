@@ -1,0 +1,118 @@
+.lv {
+  margin: 16px auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 760px;
+}
+.concept-card .lv button.lv-preview {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 0;
+  background: #f2f7fd;
+  border-radius: 14px;
+  position: relative;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.concept-card .lv button.lv-preview:hover {
+  border-color: #4d85c4;
+  background: #edf5ff;
+}
+.lv-preview img {
+  display: block;
+  width: 100%;
+  max-height: 284px;
+  object-fit: contain;
+}
+.lv-expand {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  display: flex;
+  padding: 5px;
+  background: white;
+  color: #16375a;
+  border-radius: 7px;
+  border: 1px solid #d7e4f2;
+}
+.lv-diagram {
+  display: block;
+  max-width: 540px;
+  margin: auto;
+  padding: 12px 4px 0;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+.lv-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+}
+.lv-diagram span {
+  display: block;
+  color: #225482;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 700;
+  padding: 8px 10px 13px;
+  word-break: keep-all;
+}
+.lv dialog {
+  width: min(1050px, 96vw);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  overflow: hidden;
+}
+.lv dialog::backdrop {
+  background: #071a35b3;
+}
+.lv dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 16px;
+}
+.lv dialog header button {
+  display: flex;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+.lv-zoom {
+  max-height: 70dvh;
+  overflow: auto;
+  background: #f2f7fd;
+}
+.lv-zoom img {
+  display: block;
+  min-width: 850px;
+  width: 100%;
+  max-width: none;
+}
+.lv-zoom .lv-diagram {
+  min-width: 540px;
+  max-width: 880px;
+  padding: 30px 10px;
+}
+.lv-zoom .lv-diagram span {
+  font-size: 20px;
+}
+body:has(.lv dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 520px) {
+  .lv-preview .lv-diagram {
+    padding-top: 24px;
+  }
+  .lv-preview .lv-diagram span {
+    font-size: 13px;
+  }
+}

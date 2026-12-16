@@ -2,26 +2,8 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  Bookmark,
-  CalendarDays,
-  ChartColumn,
-  Check,
-  ChevronRight,
-  Layers,
-  Menu,
-  LayoutDashboard,
-  Library,
-  ListChecks,
-  NotebookPen,
-  Search,
-  Settings,
-  Sigma,
-  Star,
-} from "lucide-react";
-import { AppHeader } from "@/app/components/AppHeader";
+import { ArrowRight, Bookmark, CalendarDays, Check, ChevronRight, Search, Star } from "lucide-react";
+import { StudyFrame, menu } from "@/app/components/StudyFrame";
 import { course, stats, type Exercise } from "@/lib/course";
 import { CONCEPTS_BY_EXAM } from "@/lib/concepts";
 import {
@@ -39,20 +21,6 @@ import { localDateKey, type PlannerConcept } from "@/lib/studyPlanner";
 import type { ExamInfo } from "@/lib/types";
 import { ConceptCard } from "./ConceptCard";
 import { Cards, Practice, Preferences, Calculators } from "./StudyTools";
-import "./study.css";
-
-const menu = [
-  ["home", "대시보드", LayoutDashboard],
-  ["learn", "개념 학습", BookOpen],
-  ["keywords", "핵심 키워드", Library],
-  ["formula", "공식 계산기", Sigma],
-  ["cards", "암기 카드", Layers],
-  ["questions", "문제 풀이", ListChecks],
-  ["wrong", "오답 노트", NotebookPen],
-  ["stars", "즐겨찾기", Star],
-  ["stats", "학습 통계", ChartColumn],
-  ["settings", "설정", Settings],
-] as const;
 
 export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: string; id?: string }) {
   const catalogue = useMemo(() => course(exam.id), [exam.id]);
@@ -71,7 +39,6 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
       clearInterval(timer);
     };
   }, []);
-  const [expanded, toggleMenu] = useState(false);
   const [query, setQuery] = useState("");
   let data: Progress;
   try {
@@ -162,42 +129,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
     : [];
   const title = view === "practice" ? "연습문제" : active[1];
   return (
-    <main className="study-room">
-      <AppHeader examId={exam.id} />
-      <div className="sr-frame">
-        <aside className="sr-side">
-          <small>학습 메뉴</small>
-          <button
-            className="sr-toggle"
-            aria-expanded={expanded}
-            aria-controls="study-nav"
-            onClick={() => toggleMenu(!expanded)}
-          >
-            <Menu size={18} />
-            학습 메뉴
-          </button>
-          <nav id="study-nav" onClick={() => toggleMenu(false)} aria-label="학습 메뉴">
-            {menu.map(([key, label, Icon]) => (
-              <Link
-                key={key}
-                href={key === "questions" ? base + "/questions" : href(key)}
-                aria-current={(view === "practice" ? "questions" : active[0]) === key ? "page" : undefined}
-                onClick={() => setQuery("")}
-              >
-                <Icon size={18} />
-                {label}
-                {key === "wrong" && !!pending.length && <b>{pending.length}</b>}
-              </Link>
-            ))}
-            <Link href={"/planner?exam=" + exam.id}>
-              <CalendarDays size={18} />
-              학습 계획
-            </Link>
-          </nav>
-          <Link className="sr-back" href="/">
-            ← 시험 변경
-          </Link>
-        </aside>
+    <StudyFrame examId={exam.id} view={view} onNavigate={()=>setQuery("")}>
         <section
           className="sr-content"
           onClick={(e) => {
@@ -427,8 +359,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
             </>
           )}
         </section>
-      </div>
-    </main>
+    </StudyFrame>
   );
 }
 
@@ -473,7 +404,7 @@ function Lesson({
           </button>
         ))}
       </div>
-      <ConceptCard item={lesson} anchor="lesson" showDiagramFirst={false} />
+      <ConceptCard visualLesson item={lesson} anchor="lesson" showDiagramFirst={false} />
       <section className="sr-panel">
         <h2>개인 메모</h2>
         <textarea

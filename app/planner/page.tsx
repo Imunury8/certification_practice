@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import {
   ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronLeft,
   ChevronRight, Clock3, Pencil, Plus, RotateCcw, Sparkles, Trash2,
 } from "lucide-react";
-import { AppHeader } from "@/app/components/AppHeader";
+import { StudyFrame } from "@/app/components/StudyFrame";
 import { EXAMS } from "@/lib/exams";
 import { TOPICS_BY_EXAM } from "@/lib/questionBank";
 import type { ExamId, TopicId } from "@/lib/types";
@@ -48,13 +48,19 @@ function duration(start: string, end: string) {
   return total >= 60 ? `${Math.floor(total / 60)}시간${total % 60 ? ` ${total % 60}분` : ""}` : `${total}분`;
 }
 
-export default function PlannerPage() {
+export default function PlannerPage({ searchParams }: { searchParams: Promise<{ exam?: string }> }) {
+  const { exam } = use(searchParams);
+  const initialExam = EXAMS.find(item => item.id === exam)?.id ?? "infosec-practical";
+  return <Planner key={initialExam} initialExam={initialExam} />;
+}
+
+function Planner({ initialExam }: { initialExam: ExamId }) {
   const planner = useStudyPlanner();
   const { data, ready, storageError, saving, commit, reload, clearError } = planner;
   const [today, setToday] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [month, setMonth] = useState("");
-  const [examId, setExamId] = useState<ExamId>("infosec-practical");
+  const [examId, setExamId] = useState<ExamId>(initialExam);
   const [topicId, setTopicId] = useState<TopicId | "">("");
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("10:00");
@@ -66,13 +72,11 @@ export default function PlannerPage() {
 
   useEffect(() => {
     const current = localDateKey();
-    // These values depend on the browser's local date and query string, after hydration.
+    // These values depend on the browser's local date, after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setToday(current);
     setSelectedDate(current);
     setMonth(current.slice(0, 7));
-    const requestedExam = new URLSearchParams(window.location.search).get("exam");
-    if (EXAMS.some((exam) => exam.id === requestedExam)) setExamId(requestedExam as ExamId);
     const refreshToday = () => setToday(localDateKey());
     const timer = window.setInterval(refreshToday, 30_000);
     window.addEventListener("focus", refreshToday);
@@ -193,8 +197,7 @@ export default function PlannerPage() {
   }
 
   return (
-    <main className="page">
-      <AppHeader />
+    <StudyFrame standalone examId={examId} view="planner">
       <div className={`shell ${styles.shell}`}>
         <section className={styles.intro}>
           <div>
@@ -335,6 +338,6 @@ export default function PlannerPage() {
           </aside>
         </div>
       </div>
-    </main>
+    </StudyFrame>
   );
 }
