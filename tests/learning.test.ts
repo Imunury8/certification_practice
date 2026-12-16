@@ -26,6 +26,23 @@ test("CBT records survive backup without changing practice results", () => {
   assert.throws(() => parseProgress(JSON.stringify({ ...data, modu: [record] }), data.exam));
 });
 
+test("legacy phenyl choices regain their diagrams without replacing original artwork", () => {
+  const questions = Array.from({ length: 60 }, (_, i) => ({
+    number: i + 1, prompt: "물질", choices: ["C₆H₅–NH₂", "C₆H₅–OH", "C₆H₅–NO₂", "C₆H₅–Cl"],
+    selected: 1, answer: 2, explanation: "해설",
+  }));
+  const original = [["/moducbt/paper/image.gif"], [], [], []];
+  Object.assign(questions[1], { choiceImages: original });
+  const data = { ...empty("hazmat-industrial"), modu: [{ date: "2026-01-01", title: "연습", questions }] };
+  const restored = parseProgress(JSON.stringify(data), data.exam);
+  const saved = restored.modu![0].questions;
+  assert.deepEqual(saved[0].choiceImages, ["amino", "hydroxy", "nitro", "chloro"].map(
+    group => [`/moducbt/structures/${group}.svg`],
+  ));
+  assert.deepEqual(saved[1].choiceImages, original);
+  assert.deepEqual(parseProgress(JSON.stringify(restored), data.exam), restored);
+});
+
 test("course groups cover every lesson and graded question exactly once", () => {
   for (const exam of EXAMS.filter((e) => enabled(e.id))) {
     const c = course(exam.id);

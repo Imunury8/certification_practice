@@ -1,4 +1,5 @@
 import type { ExamId } from "./types";
+import { choiceDiagrams } from "./choiceDiagrams";
 import { localDateKey, isValidDateKey } from "./studyPlanner";
 
 export const statuses = ["미학습", "학습 중", "복습 필요", "학습 완료"] as const;
@@ -57,7 +58,7 @@ function object(value: unknown): value is Record<string, unknown> {
 }
 function isRecordSet(value: unknown): value is ExamRecord {
   const images = (paths: unknown) => Array.isArray(paths) && paths.every(path =>
-    typeof path === "string" && /^\/moducbt\/[\w-]+\/[\w-]+\.(gif|png|webp|jpg)$/i.test(path));
+    typeof path === "string" && /^\/moducbt\/[\w-]+\/[\w-]+\.(gif|png|webp|jpg|svg)$/i.test(path));
   const text = (v: unknown) => typeof v === "string" && !!v.trim();
   const option = (v: unknown) => count(v) && v >= 1 && v <= 4;
   return object(value) && typeof value.date === "string" && isValidDateKey(value.date) &&
@@ -113,7 +114,17 @@ export function parseProgress(raw: string, exam: ExamId): Progress {
   ) {
     throw Error("Invalid progress");
   }
-  return data as unknown as Progress;
+  const progress = data as unknown as Progress;
+  // Older imports stored the substituent and benzene ring as a condensed formula.
+  if (exam === "hazmat-industrial") {
+    for (const record of progress.modu ?? []) {
+      for (const q of record.questions) {
+        if (q.choiceImages || !q.choices.some(label => label.startsWith("C₆H₅–"))) continue;
+        q.choiceImages = q.choices.map(label => choiceDiagrams(label));
+      }
+    }
+  }
+  return progress;
 }
 const key = (id: ExamId) => "learning:v1:" + id;
 export function snapshot(id: ExamId) {
