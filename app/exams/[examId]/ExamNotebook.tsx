@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { importRecord, recordAnswer, save, type Progress, type Result } from "@/lib/learning";
 import { notebookPapers, paperChoice, paperLabel, paperMistake, paperQuestionKey, type NotebookPaper } from "@/lib/examNotebook";
 import type { Route } from "./StudyRoom";
@@ -93,30 +93,80 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
                 </button>
               ))}
             </div>
-            <small>선택한 답과 채점 결과는 이 브라우저에 저장됩니다. 틀린 문제는 오답노트에 모이고, 다시 맞히면 복습이 완료됩니다.</small>
+            <small>마지막으로 고른 답을 기준으로 채점합니다. 다시 맞히면 오답노트에서 빠지고, 틀리면 다시 들어갑니다.</small>
           </section>
-          {list.filter(q => !subject || Math.ceil(q.number / 20) === subject).map(q =>
-            <Question key={[mode, record.id, q.number].join("-")} q={q} wrong={wrong}
-              result={data.results[paperQuestionKey(record, q.number)]}
-              onAnswer={choice => recordAnswer(data.exam, paperQuestionKey(record, q.number), String(choice), choice === q.answer)} />
-          )}
-          {!list.some(q => !subject || Math.ceil(q.number / 20) === subject) && <p>오답이 없습니다.</p>}
+          <PaperReader key={JSON.stringify([mode, record.id, subject])} data={data} record={record}
+            wrong={wrong} list={list.filter(q => !subject || Math.ceil(q.number / 20) === subject)} />
         </>}
       </>}
     </section>
   );
 }
 
-function Question({ q, wrong, result, onAnswer }: {
-  q: NotebookPaper["questions"][number]; wrong: boolean; result?: Result; onAnswer: (choice: number) => void;
+function PaperReader({ data, record, list, wrong }: {
+  data: Progress; record: NotebookPaper; list: NotebookPaper["questions"]; wrong: boolean;
+}) {
+  const [number, setNumber] = useState(list[0]?.number);
+  const reader = useRef<HTMLDivElement>(null);
+  // Keep the explanation on screen even after a correct answer removes this question.
+  const q = record.questions.find(item => item.number === number) ?? list[0];
+  if (!q) return <p className="sr-panel">오답이 없습니다.</p>;
+  const position = list.findIndex(item => item.number === q.number);
+  const previous = list.findLast(item => item.number < q.number);
+  const next = list.find(item => item.number > q.number);
+  const key = paperQuestionKey(record, q.number);
+  const result = data.results[key];
+  function go(to: number) {
+    setNumber(to);
+    requestAnimationFrame(() => {
+      reader.current?.focus({ preventScroll: true });
+      reader.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+  const navigation = (
+    <div className="sr-between">
+      <button disabled={!previous} onClick={() => previous && go(previous.number)}>이전 문제</button>
+      <span>{position >= 0 ? `${position + 1} / ${list.length}` : `남은 오답 ${list.length}개`}</span>
+      {next ? <button onClick={() => go(next.number)}>다음 문제</button>
+        : list.length > 0 && list[0].number !== q.number
+          ? <button onClick={() => go(list[0].number)}>처음으로</button>
+          : <span>{wrong && !list.length ? "복습 완료" : "마지막 문제"}</span>}
+    </div>
+  );
+  return (
+    <div className="sr-stack paper-reader" ref={reader} tabIndex={-1}>
+      <div className="sr-between">
+      <strong>{wrong ? "오답 복습" : "문제 풀이"}</strong>
+      {list.length > 0 && <select aria-label="문제 번호로 이동" value={position < 0 ? "" : q.number}
+        onChange={e => go(Number(e.target.value))}>
+        {position < 0 && <option disabled value="">남은 오답 선택</option>}
+        {list.map(item => {
+          const choice = paperChoice(item, data.results[paperQuestionKey(record, item.number)]);
+          return <option key={item.number} value={item.number}>
+            {item.number}번 · {!choice ? "미응시" : choice === item.answer ? "정답" : "오답"}
+          </option>;
+        })}
+      </select>}
+      </div>
+      <Question key={q.number} q={q} result={result} onAnswer={choice => {
+        setNumber(q.number);
+        recordAnswer(data.exam, key, String(choice), choice === q.answer);
+      }} />
+      {navigation}
+    </div>
+  );
+}
+
+function Question({ q, result, onAnswer }: {
+  q: NotebookPaper["questions"][number]; result?: Result; onAnswer: (choice: number) => void;
 }) {
   const [pick, setPick] = useState(0);
-  const [practicing, setPracticing] = useState(!wrong);
-  const reveal = !practicing || pick !== 0;
+  const [reviewing, setReviewing] = useState(false);
+  const reveal = reviewing || pick !== 0;
   const choice = pick || paperChoice(q, result);
   return (
     <article className="sr-panel sr-stack">
-      <small>{Math.ceil(q.number / 20)}과목 · {q.number}번</small>
+      <small>{Math.ceil(q.number / 20)}과목 · {q.number}번 · {!choice ? "미응시" : choice === q.answer ? "정답" : "오답"}</small>
       <h3>{q.prompt}</h3>
       {q.promptImages?.map((src, i) => (
         <Figure key={src} src={src} alt={q.number + "번 문제 그림 " + (i + 1)} />
@@ -135,13 +185,13 @@ function Question({ q, wrong, result, onAnswer }: {
           </button>;
         })}
       </div>
+      {!reveal && !!choice && <button onClick={() => setReviewing(true)}>지난 답과 해설 보기</button>}
       {reveal && <div role="status">
         <strong>{pick ? (pick === q.answer ? "정답입니다. " : "오답입니다. ") : ""}
           내 답 {choice}번 · 정답 {q.answer}번</strong>
-        {!!q.selected && <p>기존 응시 답 {q.selected}번</p>}
         {q.tip && <p className="modu-tip">{q.tip}</p>}
-        <details open={practicing}><summary>해설</summary><p>{q.explanation}</p></details>
-        <button onClick={() => { setPick(0); setPracticing(true); }}>다시 풀기</button>
+        <details open><summary>해설</summary><p>{q.explanation}</p></details>
+        <button onClick={() => { setPick(0); setReviewing(false); }}>다시 풀기</button>
       </div>}
     </article>
   );

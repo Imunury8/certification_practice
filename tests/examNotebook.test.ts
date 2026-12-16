@@ -64,3 +64,23 @@ test("native grading persists mistakes across reloads and correct reviews clear 
   assert.equal(restored.results[key].total, 2);
   assert.equal(restored.results[key].misses, 1);
 });
+
+test("a paper follows the latest answer in either direction while keeping the imported attempt", () => {
+  let data = empty("hazmat-industrial");
+  const source = notebookPapers(data)[0];
+  const questions = source.questions.map(q => ({ ...q, selected: q.answer }));
+  data.modu = [{ date: "2026-01-01", title: source.title, questions }];
+  const [paper] = notebookPapers(data);
+  const q = paper.questions[0];
+  const id = paperQuestionKey(paper, q.number);
+  const wrong = q.answer % 4 + 1;
+  for (const choice of [wrong, q.answer, wrong, q.answer]) {
+    data.results[id] = grade(data.results[id], String(choice), choice === q.answer);
+    data = parseProgress(JSON.stringify(data), data.exam);
+    const [saved] = notebookPapers(data);
+    assert.equal(paperChoice(saved.questions[0], data.results[id]), choice);
+    const mistakes = saved.questions.filter(item => paperMistake(item, data.results[paperQuestionKey(saved, item.number)]));
+    assert.deepEqual(mistakes.map(item => item.number), choice === q.answer ? [] : [q.number]);
+    assert.equal(saved.questions[0].selected, q.answer);
+  }
+});

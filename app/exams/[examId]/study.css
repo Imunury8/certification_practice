@@ -412,6 +412,15 @@
   display: grid;
   gap: 8px;
 }
+.paper-reader {
+  scroll-margin-top: 20px;
+}
+.paper-reader > .sr-between {
+  gap: 8px;
+}
+.paper-reader > .sr-between:last-child {
+  padding-bottom: 14px;
+}
 .modu-figure {
   align-self: center;
   background: white;

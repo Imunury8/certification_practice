@@ -193,9 +193,12 @@ export function Practice({
   href: Route;
 }) {
   const [sort, setSort] = useState("recent");
+  const [activeId, setActiveId] = useState("");
+  const single = !exerciseId && data.exam === "hazmat-industrial";
   const { results } = data;
   const list = catalogue.exercises.filter((q) =>
-    exerciseId ? q.id === exerciseId : results[q.id]?.misses && (sort !== "pending" || !results[q.id].reviewed),
+    exerciseId ? q.id === exerciseId : results[q.id]?.misses &&
+      (single ? !results[q.id].reviewed : sort !== "pending" || !results[q.id].reviewed),
   );
   if (!exerciseId)
     list.sort((a, b) =>
@@ -203,25 +206,31 @@ export function Practice({
         ? results[b.id].misses - results[a.id].misses
         : results[b.id].wrongAt! - results[a.id].wrongAt!,
     );
+  const active = single && catalogue.exercises.find(q => q.id === activeId && results[q.id]?.misses);
+  const current = active || list[0];
+  const position = list.indexOf(current);
   return (
     <div className="sr-stack">
       {!exerciseId && (
         <div className="sr-between">
           <strong>오답 {list.length}개</strong>
-          <select aria-label="오답 정렬" value={sort} onChange={(e) => setSort(e.target.value)}>
+          <select aria-label="오답 정렬" value={sort} onChange={(e) => {
+            setSort(e.target.value);
+            setActiveId("");
+          }}>
             <option value="recent">최근 오답순</option>
             <option value="count">틀린 횟수순</option>
-            <option value="pending">미복습만</option>
+            {!single && <option value="pending">미복습만</option>}
           </select>
         </div>
       )}
-      {!list.length && (
+      {!current && (
         <section className="sr-panel">
           <p>표시할 문제가 없습니다.</p>
           <Link href={"/exams/" + data.exam + "/questions"}>문제 풀기 →</Link>
         </section>
       )}
-      {list.map((q) => {
+      {(single && current ? [current] : list).map((q) => {
         const lesson = catalogue.lessons.find((l) => l.topicId === q.topicId && l.term === q.keyword);
         return (
           <ExerciseCard
@@ -230,9 +239,17 @@ export function Practice({
             data={data}
             related={href("learn", lesson?.id ?? q.topicId)}
             wrong={!exerciseId}
+            onGrade={single ? () => setActiveId(q.id) : undefined}
           />
         );
       })}
+      {single && list.length > 0 && (
+        <div className="sr-between">
+          <button disabled={position <= 0} onClick={() => setActiveId(list[position - 1].id)}>이전 문제</button>
+          <span>{position < 0 ? "복습 완료" : `${position + 1} / ${list.length}`}</span>
+          <button disabled={position === list.length - 1} onClick={() => setActiveId(list[position + 1].id)}>다음 문제</button>
+        </div>
+      )}
     </div>
   );
 }
@@ -241,11 +258,13 @@ function ExerciseCard({
   data,
   related,
   wrong,
+  onGrade,
 }: {
   q: Exercise;
   data: Progress;
   related: string;
   wrong: boolean;
+  onGrade?: () => void;
 }) {
   const [input, setInput] = useState("");
   const [graded, show] = useState(false);
@@ -279,6 +298,7 @@ function ExerciseCard({
         onSubmit={(e) => {
           e.preventDefault();
           if (!input.trim() || graded) return;
+          onGrade?.();
           recordAnswer(data.exam, q.id, input, correct);
           show(true);
         }}
@@ -335,9 +355,9 @@ function ExerciseCard({
             value={result.memo ?? ""}
             onChange={(e) => patch({ memo: e.target.value })}
           />
-          <button aria-pressed={!!result.reviewed} onClick={() => patch({ reviewed: !result.reviewed })}>
+          {!onGrade && <button aria-pressed={!!result.reviewed} onClick={() => patch({ reviewed: !result.reviewed })}>
             복습 완료
-          </button>
+          </button>}
         </>
       )}
     </section>
