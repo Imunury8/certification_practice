@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   BookOpen,
   CalendarDays,
+  ChevronDown,
   Layers,
   Menu,
   LayoutDashboard,
@@ -18,6 +19,7 @@ import { enabled, parseProgress, snapshot, subscribe } from "@/lib/learning";
 import type { ExamId } from "@/lib/types";
 import { AppHeader } from "./AppHeader";
 import "../exams/[examId]/study.css";
+import styles from "./StudyFrame.module.css";
 
 export const menu = [
   ["home", "대시보드", LayoutDashboard],
@@ -69,6 +71,20 @@ export function StudyFrame({
       </main>
     );
   const base = "/exams/" + examId;
+  const current = view === "practice" ? "questions" : view;
+  function renderLink([key, label, Icon]: (typeof menu)[number]) {
+    return (
+      <Link key={key} href={key === "questions" ? base + "/questions" : base + "?view=" + key}
+        aria-current={current === key ? "page" : undefined}
+        onClick={() => { toggleMenu(false); onNavigate?.(); }}>
+        <Icon size={18} />
+        {key === "questions" ? "주제별 문제" : label}
+        {key === "wrong" && <PendingCount examId={examId} />}
+      </Link>
+    );
+  }
+  const practice = menu.filter(([key]) => key === "questions" || key === "wrong");
+  const theory = menu.filter(([key]) => key !== "home" && key !== "settings" && key !== "questions" && key !== "wrong");
   return (
     <main className={standalone ? "page sr-wrapper" : "study-room sr-wrapper"}>
       <AppHeader examId={examId} />
@@ -84,23 +100,27 @@ export function StudyFrame({
             <Menu size={18} />
             학습 메뉴
           </button>
-          <nav id="study-nav" onClick={() => toggleMenu(false)} aria-label="학습 메뉴">
-            {menu.map(([key, label, Icon]) => (
-              <Link
-                key={key}
-                href={key === "questions" ? base + "/questions" : base + "?view=" + key}
-                aria-current={(view === "practice" ? "questions" : view) === key ? "page" : undefined}
-                onClick={onNavigate}
-              >
-                <Icon size={18} />
-                {label}
-                {key === "wrong" && <PendingCount examId={examId} />}
-              </Link>
+          <nav id="study-nav" key={current} aria-label="학습 메뉴" className={styles.nav}>
+            {menu.filter(([key]) => key === "home").map(renderLink)}
+            {([
+              ["이론·암기", BookOpen, theory],
+              ["문제 풀이", ListChecks, practice],
+            ] as const).map(([label, Icon, links]) => (
+              <details key={label} name="study-group" open={links.some(([key]) => key === current)}>
+                <summary>
+                  <Icon size={18} />
+                  {label}
+                  {links === practice && <PendingCount examId={examId} />}
+                  <ChevronDown size={16} />
+                </summary>
+                <div>{links.map(renderLink)}</div>
+              </details>
             ))}
-            <Link href={"/planner?exam=" + examId} aria-current={view === "planner" ? "page" : undefined}>
+            <Link href={"/planner?exam=" + examId} aria-current={view === "planner" ? "page" : undefined} onClick={() => toggleMenu(false)}>
               <CalendarDays size={18} />
               학습 계획
             </Link>
+            {menu.filter(([key]) => key === "settings").map(renderLink)}
           </nav>
           <Link className="sr-back" href="/">
             ← 시험 변경
