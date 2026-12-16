@@ -2,6 +2,7 @@ export type ExamId = "infosec-practical" | "bigdata-written" | "bigdata-practica
 
 export type TopicId =
   | "fm-management" | "fm-mechanical" | "fm-electric"
+  | "fm-law" | "fm-inspection" | "fm-maintenance"
   | "safety-prevention"
   | "safety-human"
   | "safety-machine"

@@ -31,9 +31,9 @@ export interface ExamTrendAnalysis {
 
 export const EXAM_TRENDS: Record<ExamId, ExamTrendAnalysis> = {
   "fire-manager": {
-    period: "2027년 이후 1차", basis: "소방시설법 시행령 제39조",
-    headline: "소방안전관리론과 기계·전기 점검실무 기초",
-    caution: "개편 전 기출 빈도는 적용하지 않았습니다. 수록 개념은 기초 예시이며 전체 시험 범위는 큐넷 공고를 확인하세요.",
+    period: "2027년 1차·2차", basis: "소방시설법 시행규칙 제28조 별표 6",
+    headline: "1차 4과목 · 2차 2과목",
+    caution: "2027년 1차 4과목 · 2차 2과목의 세부 항목은 소방시설법 시행규칙 별표 6을 따릅니다. 기초 개념과 연습문제는 1차 일부 과목에 수록되어 있습니다.",
     topics: [], years: [],
   },
   "industrial-safety": safetyTrends,

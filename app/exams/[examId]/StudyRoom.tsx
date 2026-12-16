@@ -228,7 +228,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                           <small>{String(i + 1).padStart(2, "0")}</small>
                           <div>
                             <strong>{s.name}</strong>
-                            <progress value={s.done} max={s.lessons.length} />
+                            {s.lessons.length > 0 && <progress value={s.done} max={s.lessons.length} />}
                             {view === "stats" && (
                               <small>
                                 풀이 {s.attempts}회 · 오답 {s.misses}회 · 정답률{" "}
@@ -237,7 +237,7 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                             )}
                           </div>
                           <span>
-                            {s.done} / {s.lessons.length}
+                            {s.lessons.length ? s.done + " / " + s.lessons.length : "시험 범위"}
                           </span>
                         </Link>
                       ))}
@@ -297,9 +297,16 @@ export default function StudyRoom({ exam, view, id }: { exam: ExamInfo; view: st
                     groups.map((s, i) => (
                       <details key={s.name} open={id ? s.topics.includes(id) : i === 0}>
                         <summary>
-                          {s.name} · {s.done}/{s.lessons.length}
+                          {s.name} · {s.lessons.length ? s.done + "/" + s.lessons.length : "시험 범위"}
                         </summary>
-                        {s.topics.map((t) => (
+                        {s.outline?.description && <p>{s.outline.description}</p>}
+                        {s.outline?.chapters ? s.outline.chapters.map((chapter) => (
+                          <div key={chapter.title}>
+                            <h3>{chapter.title}</h3>
+                            {chapter.description && <p>{chapter.description}</p>}
+                            {s.lessons.filter((l) => chapter.items.some((item) => item.term === l.term)).map(row)}
+                          </div>
+                        )) : s.topics.map((t) => (
                           <div key={t}>
                             {s.topics.length > 1 && <h3>{lessons.find((l) => l.topicId === t)?.topicName}</h3>}
                             {s.lessons.filter((l) => l.topicId === t).map(row)}

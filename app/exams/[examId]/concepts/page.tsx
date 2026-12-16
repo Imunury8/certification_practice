@@ -271,7 +271,7 @@ export default function ConceptsPage() {
                     <div className="concept-group" key={group.title}>
                       <div className="group-heading">
                         <h3>{group.title}</h3>
-                        {!isHazmat && <span>{group.items.length}개 항목</span>}
+                        {!isHazmat && group.items.length > 0 && <span>{group.items.length}개 항목</span>}
                         {group.description && <p>{group.description}</p>}
                       </div>
                       <div className="concept-grid">
@@ -312,6 +312,7 @@ export default function ConceptsPage() {
 }
 
 function getConceptGroups(section: ConceptSection): ConceptGroup[] {
+  if (section.chapters) return section.chapters;
   if (section.topicId === "database") {
     return [
       {

@@ -18,6 +18,7 @@ export interface ConceptItem {
 }
 
 export interface ConceptSection {
+  chapters?: { title: string; description: string; items: ConceptItem[] }[];
   topicId: TopicId;
   title?: string;
   description?: string;

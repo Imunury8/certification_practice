@@ -1,3 +1,4 @@
+import { fireAnnex, fireSubjects } from "./fireSubjects";
 import type { ConceptSection } from "./concepts";
 import type { Topic, QuestionTemplate } from "./types";
 
@@ -6,7 +7,6 @@ const syllabus = "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJo
 
 interface Unit {
   id: Topic["id"];
-  name: string;
   source: string;
   href: string;
   lessons: [term: string, definition: string, example: string, tip: string][];
@@ -15,7 +15,6 @@ interface Unit {
 const units: Unit[] = [
   {
     id: "fm-management",
-    name: "소방안전관리론",
     source: "NIST · Fire Dynamics",
     href: "https://www.nist.gov/el/fire-research-division-73300/firegov-fire-service/fire-dynamics",
     lessons: [
@@ -83,7 +82,6 @@ const units: Unit[] = [
   },
   {
     id: "fm-mechanical",
-    name: "소방기계 점검실무",
     source: "OpenStax · 유체역학",
     href: "https://openstax.org/books/university-physics-volume-1/pages/14-key-equations",
     lessons: [
@@ -151,7 +149,6 @@ const units: Unit[] = [
   },
   {
     id: "fm-electric",
-    name: "소방전기 점검실무",
     source: "OpenStax · 전기회로",
     href: "https://openstax.org/books/physics/pages/19-key-equations",
     lessons: [
@@ -219,27 +216,42 @@ const units: Unit[] = [
   },
 ];
 
-export const fireTopics: Topic[] = units.map(({ id, name, lessons }) => ({
-  id,
-  name,
-  description: lessons.map(([term]) => term).join(" · "),
-  keywords: lessons.map(([term]) => term),
-}));
-
-export const fireConcepts: ConceptSection[] = units.map(({ id, source, href, lessons }) => ({
-  topicId: id,
-  sources: [
-    { label: source, href },
-    { label: "시행령 제39조 · 2026.10.2 시행본", href: syllabus },
-    { label: "큐넷 · 2027년 이후 개편", href: fireNotice },
-  ],
-  items: lessons.map(([term, summary, example, examTip]) => ({
+// Only the original units have question banks. The syllabus also includes unpopulated subjects.
+export const fireConcepts: ConceptSection[] = fireSubjects.map(({ id, stage, name, chapters, note }) => {
+  const unit = units.find((item) => item.id === id);
+  const items = (unit?.lessons ?? []).map(([term, summary, example, examTip]) => ({
     term,
     summary,
     details: ["적용 예시: " + example],
     examTip,
-  })),
-}));
+  }));
+  return {
+    topicId: id,
+    title: stage + "차 · " + name,
+    description: note,
+    chapters: chapters.map(({ title, details, terms }) => ({
+      title,
+      description: details.join(" · "),
+      items: items.filter((item) => terms?.includes(item.term)),
+    })),
+    sources: [
+      { label: "소방시설법 시행규칙 제28조 별표 6 · 과목별 세부 항목", href: fireAnnex },
+      { label: "시행령 제39조 · 2026.10.2 시행본", href: syllabus },
+      { label: "큐넷 · 2027년 이후 개편", href: fireNotice },
+      ...(unit ? [{ label: unit.source, href: unit.href }] : []),
+    ],
+    items,
+  };
+});
+
+export const fireTopics: Topic[] = fireConcepts
+  .filter((section) => section.items.length > 0)
+  .map((section) => ({
+    id: section.topicId,
+    name: section.title!,
+    description: section.items.map(({ term }) => term).join(" · "),
+    keywords: section.items.map(({ term }) => term),
+  }));
 
 const exercises: QuestionTemplate[] = units.flatMap(({ id: topicId, lessons }) =>
   lessons.flatMap(([keyword, definition, example, tip], index): QuestionTemplate[] => {

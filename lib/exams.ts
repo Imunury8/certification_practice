@@ -33,9 +33,9 @@ export const EXAMS: ExamInfo[] = [
   },
   {
     id: "fire-manager",
-    name: "소방시설관리사 1차 필기",
+    name: "소방시설관리사 1차·2차",
     category: "필기",
-    description: "2027년 개편 기준으로 소방안전관리론, 소방기계 및 소방전기 점검실무의 기초를 익힙니다.",
+    description: "2027년 시험 기준으로 1차 4과목과 2차 2과목의 세부 항목을 확인하고 1차 기초 개념을 학습합니다.",
   },
   {
     id: "industrial-safety",

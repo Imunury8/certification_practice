@@ -94,3 +94,33 @@ test("each study room lesson has a local illustration or a labelled diagram", ()
   }
   assert.deepEqual([...used].sort(), Object.keys(lessonVisuals).sort());
 });
+
+test("2027 fire manager syllabus keeps the original progress keys and separates both stages", () => {
+  const c = course("fire-manager");
+  assert.deepEqual(
+    c.subjects.map((s) => s.name),
+    [
+      "1차 · 소방안전관리론",
+      "1차 · 소방기계 점검실무",
+      "1차 · 소방전기 점검실무",
+      "1차 · 소방 관계 법령",
+      "2차 · 소방시설등 점검실무",
+      "2차 · 소방시설등 관리실무",
+    ],
+  );
+  assert.deepEqual(
+    c.subjects.map((s) => s.outline?.chapters?.length),
+    [4, 3, 5, 6, 3, 2],
+  );
+  const hazard = c.subjects[0].outline?.chapters?.find((ch) => ch.title === "위험물");
+  assert.equal(hazard?.description, "위험물 안전관리");
+  for (const subject of c.subjects) {
+    const mapped = subject.outline?.chapters?.flatMap((ch) => ch.items.map((item) => item.term));
+    assert.deepEqual(mapped?.sort(), subject.lessons.map((l) => l.term).sort());
+  }
+  const data = empty("fire-manager");
+  data.notes['["fire-manager","fm-management","전도"]'] = { status: "학습 완료", star: true };
+  assert.equal(c.lessons.length, 30);
+  assert.equal(stats(c, parseProgress(JSON.stringify(data), data.exam)).done, 1);
+  assert.equal(stats(c.subjects[0], data).percent, 10);
+});

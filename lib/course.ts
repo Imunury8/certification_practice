@@ -29,7 +29,7 @@ export function course(exam: ExamId) {
           ][index],
         }))
       : CONCEPTS_BY_EXAM[exam].map((section) => ({
-          name: lessons.find((l) => l.topicId === section.topicId)!.topicName,
+          name: section.title ?? lessons.find((l) => l.topicId === section.topicId)!.topicName,
           topics: [section.topicId] as string[],
         }));
   if (exam === "hazmat-industrial") {
@@ -50,11 +50,15 @@ export function course(exam: ExamId) {
   return {
     lessons,
     exercises,
-    subjects: subjects.map((s) => ({
-      ...s,
-      lessons: lessons.filter((l) => s.topics.includes(l.topicId)),
-      exercises: exercises.filter((q) => s.topics.includes(q.topicId)),
-    })),
+    subjects: subjects.map((s) => {
+      const section = CONCEPTS_BY_EXAM[exam].find((entry) => entry.topicId === s.topics[0]);
+      return {
+        ...s,
+        outline: section?.chapters ? section : undefined,
+        lessons: lessons.filter((l) => s.topics.includes(l.topicId)),
+        exercises: exercises.filter((q) => s.topics.includes(q.topicId)),
+      };
+    }),
   };
 }
 export function stats(
