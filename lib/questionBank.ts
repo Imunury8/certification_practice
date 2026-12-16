@@ -1,3 +1,4 @@
+import { fireTopics, fireQuestions } from "./fireManager";
 import type { QuestionTemplate, Topic, ExamId } from "@/lib/types";
 import { safetyTopics, safetyQuestions } from "./industrialSafety";
 import { DESIGN_PATTERN_NAMES, DESIGN_PATTERN_QUESTIONS } from "./designPatternQuestions";
@@ -5,6 +6,7 @@ import { PROGRAMMING_QUESTIONS } from "./programmingQuestions";
 import { DIAGRAM_NAMES, DIAGRAM_QUESTIONS } from "./diagramQuestions";
 
 export const TOPICS_BY_EXAM: Record<ExamId, Topic[]> = {
+  "fire-manager": fireTopics,
   "industrial-safety": safetyTopics,
   "infosec-practical": [
   {
@@ -199,6 +201,7 @@ export const TOPICS_BY_EXAM: Record<ExamId, Topic[]> = {
 };
 
 export const QUESTION_BANK_BY_EXAM: Record<ExamId, QuestionTemplate[]> = {
+  "fire-manager": fireQuestions,
   "industrial-safety": safetyQuestions,
   "infosec-practical": [
   ...DESIGN_PATTERN_QUESTIONS,

@@ -30,6 +30,12 @@ export interface ExamTrendAnalysis {
 }
 
 export const EXAM_TRENDS: Record<ExamId, ExamTrendAnalysis> = {
+  "fire-manager": {
+    period: "2027년 이후 1차", basis: "소방시설법 시행령 제39조",
+    headline: "소방안전관리론과 기계·전기 점검실무 기초",
+    caution: "개편 전 기출 빈도는 적용하지 않았습니다. 수록 개념은 기초 예시이며 전체 시험 범위는 큐넷 공고를 확인하세요.",
+    topics: [], years: [],
+  },
   "industrial-safety": safetyTrends,
   "infosec-practical": {
     period: "2024~2026 시행 완료 회차",

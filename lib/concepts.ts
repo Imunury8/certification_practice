@@ -1,3 +1,4 @@
+import { fireConcepts } from "./fireManager";
 import type { TopicId, ExamId } from "@/lib/types";
 import { safetyConcepts } from "./industrialSafety";
 
@@ -55,6 +56,7 @@ const item = (
 });
 
 export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
+  "fire-manager": fireConcepts,
   "industrial-safety": safetyConcepts,
   "infosec-practical": [
     {

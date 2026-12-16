@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { course, stats } from "../lib/course";
+import { dayLabel, empty, grade, parseProgress, review, enabled } from "../lib/learning";
+import { calculate, formulas } from "../lib/formulas";
+import { EXAMS } from "../lib/exams";
+
+test("course groups cover every lesson and graded question exactly once", () => {
+  for (const exam of EXAMS.filter((e) => enabled(e.id))) {
+    const c = course(exam.id);
+    for (const key of ["lessons", "exercises"] as const) {
+      const ids = c[key].map((item) => item.id);
+      assert.equal(new Set(ids).size, ids.length);
+      assert.deepEqual(c.subjects.flatMap((s) => s[key].map((item) => item.id)).sort(), ids.sort());
+    }
+    assert.equal(stats(c, empty(exam.id)).accuracy, null);
+    assert.equal(stats(c, empty(exam.id)).done, 0);
+  }
+  assert.equal(enabled("sqlp"), false);
+  assert.equal(enabled("infosec-practical"), false);
+  assert.equal(course("hazmat-industrial").subjects.length, 3);
+  assert.equal(course("fire-manager").exercises.length, 90);
+});
+
+test("retries preserve previous errors and count correct attempts in the right subject", () => {
+  const c = course("fire-manager"),
+    data = empty("fire-manager");
+  const key = c.exercises[0].id;
+  const wrong = grade(undefined, "대류", false, 123);
+  data.results[key] = grade({ ...wrong, memo: "메모" }, "전도", true, 456);
+  assert.deepEqual(data.results[key], {
+    misses: 1,
+    total: 2,
+    selected: "대류",
+    wrongAt: 123,
+    reviewed: true,
+    memo: "메모",
+  });
+  assert.equal(stats(c.subjects[0], data).accuracy, 50);
+  assert.equal(stats(c.subjects[1], data).attempts, 0);
+  assert.equal(grade(data.results[key], "복사", false).reviewed, false);
+});
+
+test("progress and exam date survive JSON roundtrip and invalid backups are rejected", () => {
+  const p = empty("industrial-safety");
+  p.date = "2028-03-01";
+  p.notes[course(p.exam).lessons[0].id] = { memo: "복습", status: "학습 완료", star: true };
+  const raw = JSON.stringify(p);
+  assert.deepEqual(parseProgress(raw, p.exam), p);
+  assert.throws(() => parseProgress(raw, "fire-manager"));
+  assert.throws(() => parseProgress(raw.replace("학습 완료", "unknown"), p.exam));
+  assert.throws(() => parseProgress(raw.replace(p.date, "2027-02-29"), p.exam));
+  assert.equal(dayLabel(p.date, "2028-02-28"), "D-2");
+  assert.equal(dayLabel(p.date, p.date), "D-Day");
+});
+
+test("review intervals grow for repeated recall and reset for forgotten cards", () => {
+  const known = review({}, "알고 있음", 0);
+  const next = review(known, "알고 있음", 0);
+  const unsure = review(next, "헷갈림", 0);
+  const missed = review(next, "모름", 0);
+  assert.ok(missed.due! < unsure.due! && unsure.due! < known.due! && known.due! < next.due!);
+  assert.equal(missed.streak, 0);
+  assert.equal(missed.status, "복습 필요");
+});
+
+test("calculator converts mL and checks units, zero denominators and integer counts", () => {
+  const [molarity] = formulas("hazmat-industrial"),
+    [precision] = formulas("bigdata-written");
+  assert.equal(calculate(molarity, "0.5", "250"), 2);
+  assert.equal(calculate(molarity, "1", "0"), null);
+  assert.equal(calculate(precision, "8", "2"), 80);
+  assert.equal(calculate(precision, "0", "0"), null);
+  assert.equal(calculate(precision, "1.5", "2"), null);
+  assert.equal(calculate(formulas("fire-manager")[0], "0.02", "3"), 0.06);
+  assert.equal(calculate(formulas("industrial-safety")[0], "12", "6"), 2);
+});

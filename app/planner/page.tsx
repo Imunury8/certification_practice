@@ -26,11 +26,13 @@ const EXAM_SHORT_NAMES: Record<ExamId, string> = {
   "bigdata-practical": "빅데이터 실기",
   sqlp: "SQLP",
   "hazmat-industrial": "위험물산업기사",
+  "fire-manager": "소방시설관리사",
   "industrial-safety": "산업안전기사",
 };
 const EXAM_COLORS: Record<ExamId, string> = {
   "infosec-practical": "#3b82f6", "bigdata-written": "#8b5cf6",
   "bigdata-practical": "#0891b2", sqlp: "#d97706", "hazmat-industrial": "#e05c75",
+  "fire-manager": "#c2410c",
   "industrial-safety": "#0f766e",
 };
 

@@ -1,3 +1,5 @@
+import { enabled } from "@/lib/learning";
+import StudyRoom from "./StudyRoom";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarDays, FileQuestion } from "lucide-react";
 import { AppHeader } from "@/app/components/AppHeader";
@@ -7,15 +9,21 @@ import { notFound } from "next/navigation";
 import type { ExamId } from "@/lib/types";
 
 interface ExamPageProps {
+  searchParams: Promise<{view?: string; id?: string}>;
   params: Promise<{ examId: string }>;
 }
 
-export default async function ExamPage({ params }: ExamPageProps) {
+export default async function ExamPage({ params, searchParams }: ExamPageProps) {
   const { examId } = await params;
   const exam = EXAMS.find((e) => e.id === examId);
 
   if (!exam) {
     notFound();
+  }
+
+  if (enabled(exam.id)) {
+    const { view, id } = await searchParams;
+    return <StudyRoom key={exam.id} exam={exam} view={view ?? "home"} id={id} />;
   }
 
   const topics = TOPICS_BY_EXAM[exam.id as ExamId] || [];
@@ -64,10 +72,8 @@ export default async function ExamPage({ params }: ExamPageProps) {
           </Link>
           <Link className="landing-card panel" href={`/exams/${exam.id}/questions`}>
             <FileQuestion size={34} />
-            <h2>{exam.id === "hazmat-industrial" ? "필기 CBT" : "문제 풀이"}</h2>
-            <p>{exam.id === "hazmat-industrial"
-              ? "과목별 20문항을 4지선다로 풀고, 선택 즉시 정답과 해설을 확인합니다."
-              : "다양한 유형의 맞춤형 기출 변형 문제를 즉시 풀어보고 오답을 분석합니다."}</p>
+            <h2>문제 풀이</h2>
+            <p>다양한 유형의 맞춤형 기출 변형 문제를 즉시 풀어보고 오답을 분석합니다.</p>
             <span>
               문제 풀러가기 <ArrowRight size={18} />
             </span>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpenCheck, Sun, Moon } from "lucide-react";
+import { enabled } from "@/lib/learning";
 import { EXAMS } from "@/lib/exams";
 import type { ExamId } from "@/lib/types";
 import { useState, useEffect } from "react";
@@ -14,7 +15,7 @@ interface AppHeaderProps {
 export function AppHeader({ examId }: AppHeaderProps) {
   const pathname = usePathname();
   const currentExam = examId ? EXAMS.find((exam) => exam.id === examId) : null;
-  const brandTitle = currentExam ? `${currentExam.name} 학습실` : "자격증명 시험 학습실";
+  const brandTitle = currentExam ? `${currentExam.name} 학습실` : "자격증 시험 학습실";
 
   const [darkMode, setDarkMode] = useState(false);
 
@@ -71,7 +72,8 @@ export function AppHeader({ examId }: AppHeaderProps) {
             </Link>
             {examId && (
               <>
-                <Link href={`/exams/${examId}/concepts`} aria-current={pathname === `/exams/${examId}/concepts` ? "page" : undefined}>개념 설명</Link>
+                {enabled(examId) && <Link href={`/exams/${examId}`}>대시보드</Link>}
+                <Link href={enabled(examId) ? `/exams/${examId}?view=learn` : `/exams/${examId}/concepts`} aria-current={pathname === `/exams/${examId}/concepts` ? "page" : undefined}>개념 설명</Link>
                 <Link href={`/exams/${examId}/questions`} aria-current={pathname === `/exams/${examId}/questions` ? "page" : undefined}>문제 풀이</Link>
               </>
             )}

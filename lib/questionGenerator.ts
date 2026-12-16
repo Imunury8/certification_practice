@@ -35,6 +35,10 @@ export function getAvailableQuestionCount(examId: ExamId, topicId: string, langu
     (topicId !== "programming-languages" || !language || question.code?.language === language)).length;
 }
 
+export function studyQuestions(examId: ExamId) {
+  return questionBanks[examId].map(template => ({ ...template, id: questionId(examId, template) }));
+}
+
 // Content-derived IDs stay the same across display order and focus changes.
 // Two independent 32-bit hashes keep the keys compact for browser history storage.
 function questionId(examId: ExamId, template: QuestionTemplate): string {

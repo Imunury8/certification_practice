@@ -4,6 +4,7 @@ import { BrainCircuit, Download, FileQuestion, Sparkles } from "lucide-react";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import { getConceptAnchor } from "@/lib/studyPlanner";
+import { recordAnswer } from "@/lib/learning";
 import { AppHeader } from "@/app/components/AppHeader";
 import { HazmatCbt } from "./HazmatCbt";
 import { TOPICS_BY_EXAM } from "@/lib/questionBank";
@@ -151,6 +152,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
         <section className="intro compact">
           <div>
             <h1>문제 풀이</h1>
+            {examId === "fire-manager" && <p>2027년 1차 기초 연습문제 · 자체 제작</p>}
             <p>출제 주제를 누르면 문제가 바로 생성됩니다. 정답을 제출하면 채점 결과와 해설을 확인할 수 있습니다.</p>
           </div>
           {onOpenCbt && <button className="secondary-button" type="button" onClick={onOpenCbt}>필기 CBT로 돌아가기</button>}
@@ -279,6 +281,11 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
                 const isSubmitted = !!showResult[question.id];
                 
                 const isCorrect = isQuestionAnswerCorrect(question, selected);
+                function submit() {
+                  if (isSubmitted || !selected.trim()) return;
+                  recordAnswer(examId, question.id, selected, isCorrect);
+                  setShowResult(current => ({ ...current, [question.id]: true }));
+                }
 
                 return (
                   <article className="question-card" key={question.id}>
@@ -325,13 +332,13 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
                         disabled={isSubmitted}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" && selected.trim()) {
-                            setShowResult((current) => ({ ...current, [question.id]: true }));
+                            submit();
                           }
                         }}
                       />}
                       <button
                         className="primary-button check-btn"
-                        onClick={() => setShowResult((current) => ({ ...current, [question.id]: true }))}
+                        onClick={submit}
                         disabled={!selected.trim() || isSubmitted}
                         type="button"
                       >

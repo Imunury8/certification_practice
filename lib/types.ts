@@ -1,6 +1,7 @@
-export type ExamId = "infosec-practical" | "bigdata-written" | "bigdata-practical" | "sqlp" | "hazmat-industrial" | "industrial-safety";
+export type ExamId = "infosec-practical" | "bigdata-written" | "bigdata-practical" | "sqlp" | "hazmat-industrial" | "industrial-safety" | "fire-manager";
 
 export type TopicId =
+  | "fm-management" | "fm-mechanical" | "fm-electric"
   | "safety-prevention"
   | "safety-human"
   | "safety-machine"

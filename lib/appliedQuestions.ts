@@ -1,10 +1,11 @@
 import type { QuestionTemplate, TopicId } from "./types";
+import { fireApplied } from "./fireManager";
 import { safetyApplied } from "./industrialSafety";
 
 // Context, interpretation, and calculation questions supplement the term bank.
 // Every numerical problem states its assumptions and required answer format.
 type Row = [keyword: string, prompt: string, answer: string, explanation: string, aliases?: string[]];
-export const APPLIED_QUESTIONS_BY_TOPIC: Partial<Record<TopicId, QuestionTemplate[]>> = { ...safetyApplied };
+export const APPLIED_QUESTIONS_BY_TOPIC: Partial<Record<TopicId, QuestionTemplate[]>> = { ...safetyApplied, ...fireApplied };
 function add(topicId: TopicId, rows: Row[]) {
   APPLIED_QUESTIONS_BY_TOPIC[topicId] = rows.map(([keyword, prompt, answer, explanation, answerAliases]) => ({
     topicId, keyword, type: "scenario", prompt, answer, explanation, answerAliases,

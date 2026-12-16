@@ -3,6 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, RotateCw, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { HAZMAT_CBT_SET_SIZE, HAZMAT_CBT_SUBJECTS, type HazmatCbtQuestion } from "@/lib/hazmatCbt";
+import { recordAnswer } from "@/lib/learning";
 import { shuffle } from "@/lib/questionGenerator";
 import styles from "./hazmatCbt.module.css";
 
@@ -44,6 +45,8 @@ export function HazmatCbt({ onOpenTopics }: { onOpenTopics: () => void }) {
   }
 
   function selectAnswer(index: number) {
+    if (answered) return;
+    recordAnswer("hazmat-industrial", question.id, question.choices[index], index === question.correctIndex);
     updateAttempt((previous) => {
       if (previous.questions[previous.currentIndex].id !== question.id || previous.answers[question.id] !== undefined) {
         return previous;

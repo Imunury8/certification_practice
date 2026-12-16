@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "정보처리기사 실기 문제 생성기",
-  description: "정보처리기사 실기 핵심 주제 기반 문제 생성 웹앱",
+  title: "자격증 시험 학습실",
+  description: "자격증별 개념 학습, 문제 풀이와 복습 관리",
 };
 
 export default function RootLayout({

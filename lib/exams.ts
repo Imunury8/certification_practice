@@ -27,9 +27,15 @@ export const EXAMS: ExamInfo[] = [
   },
   {
     id: "hazmat-industrial",
-    name: "위험물산업기사",
+    name: "위험물산업기사 필기",
     description: "위험물산업기사 필기 입문. 물질의 물리·화학적 성질, 화재예방과 소화방법, 위험물의 성질 및 취급을 공부합니다.",
-    category: "산업기사",
+    category: "필기",
+  },
+  {
+    id: "fire-manager",
+    name: "소방시설관리사 1차 필기",
+    category: "필기",
+    description: "2027년 개편 기준으로 소방안전관리론, 소방기계 및 소방전기 점검실무의 기초를 익힙니다.",
   },
   {
     id: "industrial-safety",
