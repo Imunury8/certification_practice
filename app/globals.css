@@ -1277,6 +1277,44 @@ button {
   padding: 12px;
 }
 
+.study-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.quiz-options label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.quiz-options label:has(:checked) {
+  background: var(--panel-soft);
+  border-color: var(--primary);
+}
+
+.quiz-options label.right-option {
+  border-color: var(--success);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.quiz-options button { justify-self: start; }
+
 .input-group {
   display: flex;
   gap: 8px;

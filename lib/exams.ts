@@ -31,4 +31,10 @@ export const EXAMS: ExamInfo[] = [
     description: "위험물산업기사 필기 입문. 물질의 물리·화학적 성질, 화재예방과 소화방법, 위험물의 성질 및 취급을 공부합니다.",
     category: "산업기사",
   },
+  {
+    id: "industrial-safety",
+    name: "산업안전기사 필기",
+    description: "최근 5년 기출 분석으로 필기 6과목의 핵심 개념을 익히고, 과목별 4지선다와 계산 문제를 풉니다.",
+    category: "필기",
+  },
 ];

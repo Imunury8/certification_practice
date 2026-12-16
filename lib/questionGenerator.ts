@@ -82,7 +82,8 @@ export class LocalQuestionGenerator implements QuestionGenerator {
         ...content,
         id: questionId(examId, template),
         topicName: topic.name,
-        typeLabel: typeLabels[template.type],
+        ...(template.choices ? { choices: shuffle(template.choices, this.random) } : {}),
+        typeLabel: template.choices ? "4지선다" : typeLabels[template.type],
       };
     });
   }

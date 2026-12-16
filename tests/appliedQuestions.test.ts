@@ -19,7 +19,7 @@ test("application questions broaden every topic outside the dedicated pattern, d
       total += added.length;
     }
   }
-  assert.equal(total, 222);
+  assert.equal(total, 222 + 60);
 });
 
 test("new prompts are unique and all canonical answers and aliases can be graded", () => {

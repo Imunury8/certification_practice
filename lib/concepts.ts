@@ -1,4 +1,5 @@
 import type { TopicId, ExamId } from "@/lib/types";
+import { safetyConcepts } from "./industrialSafety";
 
 type ConceptTableCell = string | { label: string; swatches: string[] };
 
@@ -54,6 +55,7 @@ const item = (
 });
 
 export const CONCEPTS_BY_EXAM: Record<ExamId, ConceptSection[]> = {
+  "industrial-safety": safetyConcepts,
   "infosec-practical": [
     {
       topicId: "design-patterns",

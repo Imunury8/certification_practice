@@ -3,6 +3,7 @@
 import { BrainCircuit, Download, FileQuestion, Sparkles } from "lucide-react";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
+import { getConceptAnchor } from "@/lib/studyPlanner";
 import { AppHeader } from "@/app/components/AppHeader";
 import { HazmatCbt } from "./HazmatCbt";
 import { TOPICS_BY_EXAM } from "@/lib/questionBank";
@@ -72,7 +73,8 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
   useEffect(() => {
     if (topics.length > 0 && initializedExam.current !== examId) {
       initializedExam.current = examId;
-      const initialTopic = topics[0].id as TopicId;
+      const requested = new URLSearchParams(window.location.search).get("topic");
+      const initialTopic = topics.find(topic => topic.id === requested)?.id ?? topics[0].id;
       setSelectedTopic(initialTopic);
       setQuestions(
         generateWithHistory({
@@ -128,6 +130,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
       .map((question, index) => {
         return [
           `${index + 1}. [${question.topicName}] ${question.prompt}`,
+          ...(question.choices?.map((choice, i) => `  ${i + 1}) ${choice}`) ?? []),
           `정답: ${question.answer}`,
           `해설: ${question.explanation}`,
         ].join("\n");
@@ -222,7 +225,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
                   className="textarea"
                   id="focus"
                   onChange={(event) => setFocus(event.target.value)}
-                  placeholder="예: Observer, 정규화, 교차검증 (해당 키워드 우선 출제)"
+                  placeholder={examId === "industrial-safety" ? "도수율, 결함수, 감전 등 우선 출제할 키워드" : "예: Observer, 정규화, 교차검증 (해당 키워드 우선 출제)"}
                   value={focus}
                 />
               </div>
@@ -295,8 +298,15 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
                       </pre>
                     )}
 
-                    <div className="input-group">
-                      {question.code ? (
+                    <div className={question.choices ? "quiz-options" : "input-group"}>
+                      {question.choices ? question.choices.map(choice => (
+                        <label key={choice} className={isSubmitted && choice === question.answer ? "right-option" : ""}>
+                          <input type="radio" name={question.id} value={choice} checked={selected === choice}
+                            disabled={isSubmitted}
+                            onChange={() => setAnswers(current => ({ ...current, [question.id]: choice }))} />
+                          {choice}
+                        </label>
+                      )) : question.code ? (
                         <textarea
                           className="text-input code-output-input"
                           aria-label="출력 결과"
@@ -339,6 +349,7 @@ function TopicQuestions({ examId, onOpenCbt }: { examId: ExamId; onOpenCbt?: () 
                           | 실제 정답: <code className="code-answer">{question.answer}</code>
                         </p>
                         <p className="explanation" style={{ marginTop: "8px", whiteSpace: "pre-wrap" }}>{question.explanation}</p>
+                        {examId === "industrial-safety" && <a className="study-link" href={`/exams/${examId}/concepts#${getConceptAnchor(question.topicId, question.keyword)}`} target="_blank" rel="noreferrer">{question.keyword} 이론 복습 ↗</a>}
                       </div>
                     )}
                   </article>

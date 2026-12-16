@@ -1,4 +1,5 @@
 import type { ExamId, TopicId } from "@/lib/types";
+import { safetyTrends } from "./industrialSafety";
 
 export type TrendLevel = "최우선" | "빈출" | "반복";
 
@@ -13,6 +14,7 @@ export interface TrendTopic {
 }
 
 export interface YearTrend {
+  href?: string;
   year: string;
   label: string;
   summary: string;
@@ -28,6 +30,7 @@ export interface ExamTrendAnalysis {
 }
 
 export const EXAM_TRENDS: Record<ExamId, ExamTrendAnalysis> = {
+  "industrial-safety": safetyTrends,
   "infosec-practical": {
     period: "2024~2026 시행 완료 회차",
     basis: "회차별 공개 복원문제·응시 후기와 출제기준을 교차 분류",

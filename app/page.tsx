@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, ShieldCheck, BarChart3, LineChart, Database, Flame } from "lucide-react";
+import { ArrowRight, CalendarDays, ShieldCheck, BarChart3, LineChart, Database, Flame, HardHat } from "lucide-react";
 import { AppHeader } from "@/app/components/AppHeader";
 import { EXAMS } from "@/lib/exams";
+
 import type { ExamId } from "@/lib/types";
 
 const examIcons: Record<ExamId, React.ComponentType<{ size?: number; style?: React.CSSProperties }>> = {
@@ -11,6 +12,7 @@ const examIcons: Record<ExamId, React.ComponentType<{ size?: number; style?: Rea
   "bigdata-practical": LineChart,
   "sqlp": Database,
   "hazmat-industrial": Flame,
+  "industrial-safety": HardHat,
 };
 
 const categoryBadgeClasses: Record<string, string> = {

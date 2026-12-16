@@ -57,6 +57,27 @@ test("all exam topics have at least 30 distinct questions and complete answer me
   }
 });
 
+test("industrial safety has three four-choice exercises per reviewable concept", () => {
+  const examId = "industrial-safety";
+  const sections = CONCEPTS_BY_EXAM[examId];
+  assert.equal(sections.length, 6);
+  for (const { topicId, items } of sections) {
+    const questions = allQuestions(examId, topicId);
+    assert.equal(items.length, 10);
+    assert.equal(questions.length, 30);
+    for (const { term } of items) {
+      const related = questions.filter(question => question.keyword === term);
+      assert.equal(related.length, 3);
+      assert.equal(related.filter(q => q.type === "scenario").length, 1);
+    }
+    for (const question of questions) {
+      assert.equal(question.choices?.length, 4);
+      assert.equal(new Set(question.choices).size, 4);
+      assert.deepEqual(question.choices?.filter(choice => isQuestionAnswerCorrect(question, choice)), [question.answer]);
+    }
+  }
+});
+
 test("successive batches avoid previously shown questions even after focus changes", () => {
   const first = generator.generate(input);
   const second = generator.generate({ ...input, focus: "Observer", previousQuestionIds: first.map((question) => question.id) });

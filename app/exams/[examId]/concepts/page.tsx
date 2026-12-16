@@ -240,6 +240,8 @@ export default function ConceptsPage() {
   };
 
   const trend = EXAM_TRENDS[examId];
+  const isSafety = examId === "industrial-safety";
+  const years = isSafety ? 5 : 3;
 
   return (
     <main className={isHazmat ? "page hazmat-theory" : "page"}>
@@ -289,8 +291,8 @@ export default function ConceptsPage() {
           <div className="trend-analysis-head">
             <div className="trend-icon"><BarChart3 size={22} /></div>
             <div>
-              <span className="trend-eyebrow">RECENT 3-YEAR ANALYSIS</span>
-              <h2 id="trend-analysis-title">최근 3년 기출 분석</h2>
+              <span className="trend-eyebrow">RECENT {years}-YEAR ANALYSIS</span>
+              <h2 id="trend-analysis-title">최근 {years}년 기출 분석</h2>
               <p>{trend.headline}</p>
             </div>
           </div>
@@ -309,7 +311,7 @@ export default function ConceptsPage() {
                 onClick={(event) => handleSidebarClick(event, trendTopic.topicId)}
               >
                 <div className="trend-topic-title">
-                  <span className="trend-rank">TOP {trendTopic.rank}</span>
+                  <span className="trend-rank">{isSafety ? "5년 연속" : `TOP ${trendTopic.rank}`}</span>
                   <span className={`trend-level level-${trendTopic.level}`}>{trendTopic.level}</span>
                 </div>
                 <h3>{trendTopic.title}</h3>
@@ -327,11 +329,13 @@ export default function ConceptsPage() {
               <div className="year-trend" key={year.year}>
                 <div><b>{year.year}</b><span>{year.label}</span></div>
                 <p>{year.summary}</p>
+                {year.href && <a className="study-link" href={year.href} target="_blank" rel="noreferrer">{year.year}년 문제 목록 ↗</a>}
               </div>
             ))}
           </div>
 
-          <p className="trend-caution">분석 참고: {trend.caution}</p>
+          <p className="trend-caution">{trend.caution}</p>
+          {isSafety && <a className="study-link" href="https://www.q-net.or.kr/crf005.do?gId=&gSite=Q&id=crf00501&jmCd=1431" target="_blank" rel="noreferrer">Q-Net 산업안전기사 시험 정보 ↗</a>}
         </section>}
 
 
@@ -364,6 +368,7 @@ export default function ConceptsPage() {
                     <div className="section-title-wrap">
                       <h2>{section.title ?? topic?.name}</h2>
                       {description && <p>{description}</p>}
+                      {isSafety && <a className="study-link" href={`/exams/${examId}/questions?topic=${section.topicId}`}>이 과목 4지선다 풀기 →</a>}
                     </div>
                   </div>
 
