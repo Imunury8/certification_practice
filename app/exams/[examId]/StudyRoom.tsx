@@ -415,7 +415,7 @@ function Lesson({
           즐겨찾기
         </button>
       </div>
-      <div className="sr-actions">
+      <div className="sr-actions sr-statuses">
         {statuses.map((status) => (
           <button
             key={status}

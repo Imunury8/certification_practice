@@ -135,7 +135,7 @@
 }
 @media (max-width: 560px) {
   .intro { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 20px; }
-  .intro h1 { font-size: 28px; }
+  .intro h1 { font-size: 21px; }
   .intro p { font-size: 12px; }
   .mobileBreak { display: inline; }
   .todayButton { padding: 8px 11px; font-size: 12px; }

@@ -552,25 +552,76 @@
     font-size: 11px;
   }
 }
+.sr-frame > .shell .intro h1 {
+  font-size: 28px;
+}
 @media (max-width: 560px) {
+  .sr-wrapper {
+    font-size: 14px;
+  }
   .sr-wrapper .brand {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .study-room h1,
+  .sr-frame > .shell .intro h1 {
+    font-size: 20px;
+  }
+  .study-room h2,
+  .study-room .concept-card h4,
+  .sr-card strong {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .study-room h3 {
     font-size: 15px;
   }
-  .study-room h1 {
-    font-size: 21px;
+  .study-room p,
+  .sr-row strong,
+  .sr-subject {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .sr-panel,
+  .study-room .concept-card {
+    padding: 12px;
+  }
+  .sr-row {
+    gap: 6px;
+    padding: 10px 0;
+  }
+  .sr-between {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .study-room .sr-between button,
+  .study-room .sr-actions button {
+    font-size: 13px;
+    padding: 9px 8px;
+    min-height: 44px;
+    gap: 3px;
+  }
+  .sr-statuses {
+    gap: 4px;
+  }
+  .study-room .sr-statuses button {
+    padding-inline: 4px;
+  }
+  .study-room .sr-statuses svg {
+    width: 12px;
   }
   .sr-head label,
   .sr-head label input[type="search"] {
     width: 100%;
   }
   .sr-hero {
-    padding: 18px;
+    padding: 16px 14px;
     position: relative;
     display: block;
   }
-  .sr-hero h2 {
-    font-size: 20px;
-    margin-right: 88px;
+  .study-room .sr-hero h2 {
+    font-size: clamp(15px, 4.6vw, 18px);
+    margin-right: 84px;
     min-height: 54px;
   }
   .sr-hero p {
@@ -645,9 +696,6 @@
   width: 100%;
   padding: 0;
   container-type: inline-size;
-}
-.sr-frame > .shell .intro h1 {
-  font-size: 28px;
 }
 .sr-papers {
   padding: 14px 18px;

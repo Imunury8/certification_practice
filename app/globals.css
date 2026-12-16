@@ -1993,3 +1993,23 @@ button {
     scroll-margin-top: 185px;
   }
 }
+
+@media (max-width: 560px) {
+  .page .intro h1 { font-size: 20px; }
+  .page .intro p,
+  .toolbar p,
+  .question-card,
+  .concept-section,
+  .concept-card li {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .panel-title h2,
+  .toolbar h2,
+  .concept-section .section-heading h2 { font-size: 17px; }
+  .concept-card h4,
+  .question-card h3 { font-size: 15px; }
+  .toolbar, .controls, .concept-section, .concept-card { padding: 12px; }
+  .topbar .nav-links { flex-wrap: wrap; }
+  .topbar .nav-links a { padding-inline: 5px; font-size: 12px; }
+}

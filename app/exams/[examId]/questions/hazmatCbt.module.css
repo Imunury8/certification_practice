@@ -251,3 +251,8 @@
     min-height: 42px;
   }
 }
+
+@media (max-width: 560px) {
+  .prompt { font-size: 15px; }
+  .choice, .subject { font-size: 14px; }
+}
