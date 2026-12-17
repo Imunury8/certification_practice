@@ -80,7 +80,7 @@ test("120-question learning snapshots retain captured dates, unanswered question
   let restored = parseProgress(JSON.stringify(data), data.exam);
   const snapshot = notebookPapers(restored)[0];
   assert.equal(notebookPapers(restored).length, SAFETY_PAPER_BANKS.length);
-  assert.equal(paperLabel(snapshot), "가져온 날짜 2026-01-01 · 2026년 2회차");
+  assert.equal(paperLabel(snapshot), "2026년 2회 문제");
   assert.equal(snapshot.questions.filter(q => !q.selected).length, 82);
   assert.equal(snapshot.questions.filter(q => paperMistake(q)).length, 19);
   const key = paperQuestionKey(snapshot, 1);

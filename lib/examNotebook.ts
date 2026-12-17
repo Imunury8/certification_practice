@@ -10,6 +10,7 @@ import safety2026Round1 from "../data/moducbt/safety-2026-1.json";
 import safety2025Round3 from "../data/moducbt/safety-2025-3.json";
 import type { Progress, Result, SavedQuestion } from "./learning";
 import type { ExamId } from "./types";
+import { localDateKey } from "./studyPlanner";
 
 export const HAZMAT_PAPER_BANKS = [
   hazmat2026, hazmat2024Round3, hazmat2024Round2, hazmat2024Round1,
@@ -32,6 +33,7 @@ export interface NotebookPaper {
   id: string;
   date?: string;
   dateKind?: "captured";
+  lastSolved?: string;
   title: string;
   questions: (Omit<SavedQuestion, "selected"> & { selected?: number })[];
 }
@@ -43,9 +45,10 @@ export function paperTitle(title: string): string {
   return `${year < 100 ? (year >= 70 ? 1900 : 2000) + year : year}년 ${Number(match[2])}회차`;
 }
 
-export function paperLabel(paper: Pick<NotebookPaper, "date" | "dateKind" | "title">): string {
-  const date = paper.date && (paper.dateKind === "captured" ? "가져온 날짜 " + paper.date : paper.date);
-  return [date, paperTitle(paper.title)].filter(Boolean).join(" · ");
+export function paperLabel(paper: Pick<NotebookPaper, "date" | "dateKind" | "title" | "lastSolved">): string {
+  const title = paperTitle(paper.title).replace(/회차$/, "회 문제");
+  const date = paper.lastSolved ?? (paper.dateKind === "captured" ? undefined : paper.date);
+  return date ? `${title} - ${date}` : title;
 }
 
 export function notebookPapers(data: Progress): NotebookPaper[] {
@@ -80,7 +83,8 @@ export function recentPapers(data: Progress): NotebookPaper[] {
     });
     entries.sort((a, b) => b.time - a.time || Number(b.answered) - Number(a.answered)
       || a.question.number - b.question.number);
-    return { latest, paper: { ...paper, questions: entries.map(entry => entry.question) } };
+    const lastSolved = latest ? localDateKey(new Date(latest)) : undefined;
+    return { latest, paper: { ...paper, lastSolved, questions: entries.map(entry => entry.question) } };
   });
   return ranked.sort((a, b) => b.latest - a.latest).map(entry => entry.paper);
 }

@@ -70,7 +70,6 @@ export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: stri
         {record && <>
           <section className="sr-panel sr-stack">
             {data.exam === "industrial-safety" && <p>모두CBT 복원·재구성 문제 · 원본 정답 및 해설 기준</p>}
-            {record.dateKind === "captured" && <p>가져온 답안 · 불러온 날짜 기준</p>}
             <div className="sr-between">
               <select aria-label="시험 회차" value={record.id} onChange={e => {
                 setPaperId(e.target.value);

@@ -19,13 +19,21 @@ test("recent answers rank papers and questions while preserving old results and 
 
 test("round names use the same year and round format without rewriting saved titles", () => {
   const record = { date: "2026-01-01", title: "위험물산업기사 필기 · 2026년 1회차" };
-  assert.equal(paperLabel(record), "2026-01-01 · 2026년 1회차");
+  assert.equal(paperLabel(record), "2026년 1회 문제 - 2026-01-01");
   assert.equal(record.title, "위험물산업기사 필기 · 2026년 1회차");
-  assert.equal(paperLabel({ date: "2026-01-02", title: "2025년 3회 · 14:12" }), "2026-01-02 · 2025년 3회차");
+  assert.equal(paperLabel({ date: "2026-01-02", title: "2025년 3회 · 14:12" }), "2025년 3회 문제 - 2026-01-02");
   assert.equal(paperTitle("[위험물산업기사 필기] 26년 01회차"), "2026년 1회차");
   assert.equal(paperTitle("99년 2회"), "1999년 2회차");
-  assert.equal(paperLabel({ title: "2026년 1회차" }), "2026년 1회차");
+  assert.equal(paperLabel({ title: "2026년 1회차" }), "2026년 1회 문제");
   assert.equal(paperTitle("  직접 작성한 모의고사  "), "직접 작성한 모의고사");
+});
+
+test("CBT labels show the latest local answer date across questions", () => {
+  const data = empty("industrial-safety");
+  const [paper] = notebookPapers(data);
+  data.results[paperQuestionKey(paper, 2)] = grade(undefined, "1", true, new Date(2026, 11, 17, 1).getTime());
+  data.results[paperQuestionKey(paper, 3)] = grade(undefined, "2", false, new Date(2026, 11, 16, 22).getTime());
+  assert.equal(paperLabel(recentPapers(data)[0]), "2026년 2회 문제 - 2026-12-17");
 });
 
 test("a new browser can practice every local paper without an imported attempt", () => {
