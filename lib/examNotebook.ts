@@ -7,6 +7,7 @@ import hazmat2023Round2 from "../data/moducbt/hazmat-2023-2.json";
 import hazmat2023Round1 from "../data/moducbt/hazmat-2023-1.json";
 import safety2026Round2 from "../data/moducbt/safety-2026-2.json";
 import safety2026Round1 from "../data/moducbt/safety-2026-1.json";
+import safety2025Round3 from "../data/moducbt/safety-2025-3.json";
 import type { Progress, Result, SavedQuestion } from "./learning";
 import type { ExamId } from "./types";
 
@@ -14,7 +15,7 @@ export const HAZMAT_PAPER_BANKS = [
   hazmat2026, hazmat2024Round3, hazmat2024Round2, hazmat2024Round1,
   hazmat2023Round4, hazmat2023Round2, hazmat2023Round1,
 ];
-export const SAFETY_PAPER_BANKS = [safety2026Round2, safety2026Round1];
+export const SAFETY_PAPER_BANKS = [safety2026Round2, safety2026Round1, safety2025Round3];
 
 export function supportsExamPapers(exam: ExamId): boolean {
   return exam === "hazmat-industrial" || exam === "industrial-safety";

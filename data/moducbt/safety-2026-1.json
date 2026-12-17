@@ -15,12 +15,12 @@
     {
       "path": "/moducbt/safety-2026-1/q025-prompt-1.svg",
       "kind": "inline-svg",
-      "sha256": "877b8a988e39ff49b8e9a84692411e06206804de0283006cbdd8df0550a0ae65"
+      "sha256": "796ae62541c2beddf1124ebc0866ec79d192b1df0f684ea615964eb61f4b3d27"
     },
     {
       "path": "/moducbt/safety-2026-1/q028-prompt-1.svg",
       "kind": "inline-svg",
-      "sha256": "a7a646ea4b623c2c76bfb6811bfba32f2efc7e702f7d4b06615dfb498dbc9941"
+      "sha256": "6fff08c000fb4dda2e1c8fe9755a712206762d0bc7e7456186b550ffd325e616"
     },
     {
       "path": "/moducbt/safety-2026-1/q029-choice-1-1.svg",
@@ -45,12 +45,12 @@
     {
       "path": "/moducbt/safety-2026-1/q063-prompt-1.svg",
       "kind": "inline-svg",
-      "sha256": "e26806d9a1138145a6095ebe9ce34ea4e55c6eab3f513e77ab262eb6656b7779"
+      "sha256": "01835a979d9c8924725a765840655ef60e49cb5857d2287b4a065ad64601bf21"
     },
     {
       "path": "/moducbt/safety-2026-1/q076-prompt-1.svg",
       "kind": "inline-svg",
-      "sha256": "e0fa3ec442550620624f21a9b603b1e17471f384f03ffaff98885bd9a2e62b1a"
+      "sha256": "2c7ecf7cdf4bf85d4dbabd42ebdfb219e7554f6af0adfdc688a7f63427fcce3b"
     }
   ],
   "questions": [

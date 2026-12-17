@@ -6,15 +6,14 @@ import { resolve } from "node:path";
 import { SAFETY_PAPER_BANKS, notebookPapers, notebookSubjects, paperLabel, paperMistake, paperQuestionKey } from "../lib/examNotebook";
 import { empty, grade, importRecord, parseProgress } from "../lib/learning";
 
-test("2026 safety papers preserve 240 questions, 960 choices and source answers without personal history", () => {
+test("safety papers preserve source questions, choices and answers without personal history", () => {
   const hashes = [
     "fc706147ec2398cc1c8f097e0db246ab18407653752f53a4ec27246851604217",
     "fff00d51ea305d6631a7d07366d8ce13554f65712b899ab1d77bc8b8fad0b187",
+    "624b881260209420e076dd25762db7aba2506dab25d43e34d3a942a4fc1e4ecb",
   ];
-  assert.equal(SAFETY_PAPER_BANKS.length, 2);
+  assert.deepEqual(SAFETY_PAPER_BANKS.map(p => [p.year, p.round]), [[2026, 2], [2026, 1], [2025, 3]]);
   SAFETY_PAPER_BANKS.forEach((paper, index) => {
-    assert.equal(paper.year, 2026);
-    assert.equal(paper.round, 2 - index);
     assert.equal(paper.questions.length, 120);
     assert.equal(createHash("sha256").update(paper.questions.map(q => q.answer).join(",")).digest("hex"), hashes[index]);
     paper.questions.forEach((q, i) => {
@@ -32,14 +31,15 @@ test("2026 safety papers preserve 240 questions, 960 choices and source answers 
   });
 });
 
-test("all 14 safety diagrams and image choices have original local bytes and positions", () => {
+test("all 20 safety diagrams and image choices have original local bytes and positions", () => {
   let total = 0;
   for (const paper of SAFETY_PAPER_BANKS) {
     const paths = paper.questions.flatMap(q => [...q.promptImages, ...q.choiceImages.flat()]);
     assert.deepEqual(paths.sort(), paper.assets.map(a => a.path).sort());
     total += paths.length;
     for (const asset of paper.assets) {
-      assert.match(asset.path, /^\/moducbt\/safety-2026-[12]\/q\d{3}-(?:prompt-\d|choice-\d-\d)\.(svg|gif|png)$/);
+      assert.ok(asset.path.startsWith(`/moducbt/safety-${paper.year}-${paper.round}/`));
+      assert.match(asset.path, /\/q\d{2,3}(?:-(?:prompt|choice)-\d(?:-\d)?)?\.(svg|gif|png)$/);
       const bytes = readFileSync(resolve(__dirname, "../public", "." + asset.path));
       assert.equal(createHash("sha256").update(bytes).digest("hex"), asset.sha256);
       if (asset.path.endsWith(".svg")) {
@@ -49,15 +49,19 @@ test("all 14 safety diagrams and image choices have original local bytes and pos
         assert.ok(bytes.subarray(0, 3).toString() === "GIF" || bytes.subarray(1, 4).toString() === "PNG");
       }
     }
-    const imageChoices = paper.questions[paper.round === 1 ? 28 : 5];
+    const imageChoices = paper.questions[paper.year === 2025 ? 31 : paper.round === 1 ? 28 : 5];
+    if (paper.year === 2025) {
+      assert.deepEqual(paper.questions.filter(q => q.promptImages.length).map(q => q.number), [41, 45]);
+      assert.deepEqual(imageChoices.choiceImages.flat(), [1, 2, 3, 4].map(n => `/moducbt/safety-2025-3/q32-choice-${n}.svg`));
+    }
     assert.ok(imageChoices.choiceImages.every(images => images.length === 1));
   }
-  assert.equal(total, 14);
+  assert.equal(total, 20);
 });
 
 test("safety notebooks use six subjects and remain separate from 60-question hazmat papers", () => {
   const safety = notebookPapers(empty("industrial-safety"));
-  assert.deepEqual(safety.map(p => p.title), ["2026년 2회차", "2026년 1회차"]);
+  assert.deepEqual(safety.map(p => p.title), ["2026년 2회차", "2026년 1회차", "2025년 3회차"]);
   assert.equal(notebookSubjects("industrial-safety").length, 6);
   for (const paper of safety) {
     for (let subject = 1; subject <= 6; subject++) {
@@ -75,7 +79,7 @@ test("120-question learning snapshots retain captured dates, unanswered question
   data.modu = [importRecord(JSON.stringify(record), 120)];
   let restored = parseProgress(JSON.stringify(data), data.exam);
   const snapshot = notebookPapers(restored)[0];
-  assert.equal(notebookPapers(restored).length, 2);
+  assert.equal(notebookPapers(restored).length, SAFETY_PAPER_BANKS.length);
   assert.equal(paperLabel(snapshot), "가져온 날짜 2026-01-01 · 2026년 2회차");
   assert.equal(snapshot.questions.filter(q => !q.selected).length, 82);
   assert.equal(snapshot.questions.filter(q => paperMistake(q)).length, 19);
