@@ -11,8 +11,9 @@ test("safety papers preserve source questions, choices and answers without perso
     "fc706147ec2398cc1c8f097e0db246ab18407653752f53a4ec27246851604217",
     "fff00d51ea305d6631a7d07366d8ce13554f65712b899ab1d77bc8b8fad0b187",
     "624b881260209420e076dd25762db7aba2506dab25d43e34d3a942a4fc1e4ecb",
+    "218995464ed5a4c55ecc09c630ac89e0ead3f7c7ad79c7b9eb03b7d8fe3d57f4",
   ];
-  assert.deepEqual(SAFETY_PAPER_BANKS.map(p => [p.year, p.round]), [[2026, 2], [2026, 1], [2025, 3]]);
+  assert.deepEqual(SAFETY_PAPER_BANKS.map(p => [p.year, p.round]), [[2026, 2], [2026, 1], [2025, 3], [2025, 2]]);
   SAFETY_PAPER_BANKS.forEach((paper, index) => {
     assert.equal(paper.questions.length, 120);
     assert.equal(createHash("sha256").update(paper.questions.map(q => q.answer).join(",")).digest("hex"), hashes[index]);
@@ -31,7 +32,7 @@ test("safety papers preserve source questions, choices and answers without perso
   });
 });
 
-test("all 20 safety diagrams and image choices have original local bytes and positions", () => {
+test("all 23 safety diagrams and image choices have original local bytes and positions", () => {
   let total = 0;
   for (const paper of SAFETY_PAPER_BANKS) {
     const paths = paper.questions.flatMap(q => [...q.promptImages, ...q.choiceImages.flat()]);
@@ -49,6 +50,10 @@ test("all 20 safety diagrams and image choices have original local bytes and pos
         assert.ok(bytes.subarray(0, 3).toString() === "GIF" || bytes.subarray(1, 4).toString() === "PNG");
       }
     }
+    if (paper.year === 2025 && paper.round === 2) {
+      assert.deepEqual(paper.questions.filter(q => q.promptImages.length).map(q => q.number), [16, 34, 41]);
+      continue;
+    }
     const imageChoices = paper.questions[paper.year === 2025 ? 31 : paper.round === 1 ? 28 : 5];
     if (paper.year === 2025) {
       assert.deepEqual(paper.questions.filter(q => q.promptImages.length).map(q => q.number), [41, 45]);
@@ -56,12 +61,12 @@ test("all 20 safety diagrams and image choices have original local bytes and pos
     }
     assert.ok(imageChoices.choiceImages.every(images => images.length === 1));
   }
-  assert.equal(total, 20);
+  assert.equal(total, 23);
 });
 
 test("safety notebooks use six subjects and remain separate from 60-question hazmat papers", () => {
   const safety = notebookPapers(empty("industrial-safety"));
-  assert.deepEqual(safety.map(p => p.title), ["2026년 2회차", "2026년 1회차", "2025년 3회차"]);
+  assert.deepEqual(safety.map(p => p.title), ["2026년 2회차", "2026년 1회차", "2025년 3회차", "2025년 2회차"]);
   assert.equal(notebookSubjects("industrial-safety").length, 6);
   for (const paper of safety) {
     for (let subject = 1; subject <= 6; subject++) {
