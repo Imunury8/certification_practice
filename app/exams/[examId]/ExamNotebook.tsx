@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { importRecord, recordAnswer, recordQuestionCount, save, type Progress, type Result } from "@/lib/learning";
 import { recentPapers, notebookSubjects, paperChoice, paperLabel, paperMistake, paperQuestionKey, type NotebookPaper } from "@/lib/examNotebook";
+import { examText } from "@/lib/examText";
 import type { Route } from "./StudyRoom";
 
 export function ExamNotebook({ data, mode, href }: { data: Progress; mode?: string; href: Route }) {
@@ -174,7 +175,7 @@ function Question({ q, result, onAnswer }: {
   return (
     <article className="sr-panel sr-stack">
       <small>{Math.ceil(q.number / 20)}과목 · {q.number}번 · {!choice ? "미응시" : choice === q.answer ? "정답" : "오답"}</small>
-      <h3>{q.prompt}</h3>
+      <h3>{examText(q.prompt)}</h3>
       {q.promptImages?.map((src, i) => (
         <Figure key={src} src={src} alt={q.number + "번 문제 그림 " + (i + 1)} />
       ))}
@@ -188,7 +189,7 @@ function Question({ q, result, onAnswer }: {
           }}>
             <span>{n}.</span>
             {q.choiceImages?.[i]?.map(src => <Figure key={src} src={src} alt="" />)}
-            <span>{label}</span> {badge && <b>{badge}</b>}
+            <span>{examText(label)}</span> {badge && <b>{badge}</b>}
           </button>;
         })}
       </div>
@@ -196,8 +197,8 @@ function Question({ q, result, onAnswer }: {
       {reveal && <div role="status">
         <strong>{pick ? (pick === q.answer ? "정답입니다. " : "오답입니다. ") : ""}
           내 답 {choice}번 · 정답 {q.answer}번</strong>
-        {q.tip && <p className="modu-tip">{q.tip}</p>}
-        <details open><summary>해설</summary><p>{q.explanation}</p></details>
+        {q.tip && <p className="modu-tip">{examText(q.tip)}</p>}
+        <details open><summary>해설</summary><p>{examText(q.explanation)}</p></details>
         <button onClick={() => { setPick(0); setReviewing(false); }}>다시 풀기</button>
       </div>}
     </article>

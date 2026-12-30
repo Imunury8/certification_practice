@@ -3,6 +3,16 @@ import { test } from "node:test";
 import { HAZMAT_PAPER_BANKS, notebookPapers, paperChoice, paperLabel, paperMistake, paperQuestionKey, paperTitle } from "../lib/examNotebook";
 import { empty, grade, parseProgress } from "../lib/learning";
 import { recentPapers } from "../lib/examNotebook";
+import { examText } from "../lib/examText";
+
+test("render legacy notebook formulas without changing plain text", () => {
+  assert.equal(examText("\\rm Halon\\ 1301 에 대한 설명"), "Halon 1301에 대한 설명");
+  assert.equal(examText("100{}^°C 에서도 압력을"), "100°C에서도 압력을");
+  assert.equal(examText("25{}^{\\circ}\\mathrm{C}"), "25°C");
+  assert.equal(examText("\\frac{\\mathrm{H_2O}}{10^{−3}}"), "(H₂O)/(10⁻³)");
+  assert.equal(examText("SO_{4}^{2-}"), "SO₄²⁻");
+  assert.equal(examText("기체 비중은 공기보다 크다."), "기체 비중은 공기보다 크다.");
+});
 
 test("recent answers rank papers and questions while preserving old results and bank order", () => {
   const data = empty("hazmat-industrial");
